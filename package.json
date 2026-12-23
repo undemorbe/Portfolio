@@ -8,8 +8,8 @@
     "build": "vite build && node scripts/postbuild.mjs",
     "preview": "vite preview",
     "typecheck": "vue-tsc --noEmit",
-    "test": "node --test \"src/**/*.test.js\" \"scripts/render/*.test.js\"",
-    "resume": "node scripts/resume.mjs"
+    "test": "node --test \"src/**/*.test.js\" \"scripts/render/*.test.js\" \"worker/*.test.js\"",
+    "worker": "npx --yes wrangler@4 --config=worker/wrangler.jsonc"
   },
   "dependencies": {
     "@fontsource-variable/commissioner": "^5.3.1",

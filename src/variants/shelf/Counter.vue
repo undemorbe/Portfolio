@@ -63,10 +63,6 @@ const facts = [
           <span>{{ t(copy.total) }}</span>
           <span>{{ t(copy.totalValue) }}</span>
         </p>
-        <p class="receipt__keep">
-          {{ t(copy.keepReceipt) }}:
-          <a class="link link--on" :href="asset(t(site.resumePdf))" target="_blank" rel="noopener" data-goal="resume">{{ t(ui.resumePdf) }}</a>
-        </p>
       </div>
     </section>
   </div>
@@ -199,13 +195,6 @@ const facts = [
   padding-block: 20px;
   border-block: 6px double;
   font: 900 clamp(28px, 2.6vw, 38px) / 1 var(--display);
-}
-.receipt__keep {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0 8px;
-  margin-top: 16px;
 }
 @media (max-width: 599px) {
   .line__dots {

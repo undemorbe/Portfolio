@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { onMounted } from "vue";
-import { ArrowLeft, Send, Mail } from "lucide-vue-next";
-import { serviceOfferings, servicesPage, site, ui, lineById } from "@/data";
+import { ArrowLeft, Send } from "lucide-vue-next";
+import { leadCopy, serviceOfferings, servicesPage, site, ui, lineById } from "@/data";
 import { t, tl } from "@/i18n";
+import { leadUrl } from "@/lib/lead/endpoint";
 import Navbar from "@/components/Navbar.vue";
 import Footer from "@/components/Footer.vue";
 import SectionHeading from "@/components/SectionHeading.vue";
@@ -61,9 +62,9 @@ onMounted(() => {
             <a :href="site.telegramUrl" target="_blank" rel="noopener noreferrer" class="btn h-14 bg-m1 px-7 text-base text-white hover:-translate-y-0.5">
               <Send class="h-5 w-5" />{{ t(ui.messageTg) }}
             </a>
-            <a :href="`mailto:${site.email}`" class="btn h-14 border-2 border-background/40 px-6 hover:border-background">
-              <Mail class="h-4 w-4" />{{ site.email }}
-            </a>
+            <RouterLink v-if="leadUrl" :to="{ path: '/', hash: '#lead' }" class="btn h-14 border-2 border-background/40 px-6 hover:border-background">
+              {{ t(leadCopy.open) }}
+            </RouterLink>
           </div>
         </div>
       </div>

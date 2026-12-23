@@ -37,17 +37,10 @@ export const site = {
     ru: "Санкт-Петербург",
     en: "Saint Petersburg",
   } as L,
-  email: "stankovb08@gmail.com",
-  phone: "+7 980 136-89-30",
-  phoneHref: "tel:+79801368930",
   telegram: "undemorbe",
   telegramUrl: "https://t.me/undemorbe",
   github: "undemorbe",
   githubUrl: "https://github.com/undemorbe",
-  linkedinUrl: "https://www.linkedin.com/in/stankov-boris",
-  hhUrl: "https://hh.kz/resume/89456e4eff10c661920039ed1f6b344e713554",
-  /** PDFs rendered from resume/ by `npm run resume`; served from public/. */
-  resumePdf: { ru: "/resume/Boris-Stankov-Flutter-RU.pdf", en: "/resume/Boris-Stankov-Flutter-EN.pdf" } as L,
   url: "https://undemorbe.github.io/Portfolio",
   avatar: "/images/boris.jpg",
 } as const;
@@ -1320,17 +1313,50 @@ export const ui = {
   navigation: { ru: "Навигация", en: "Navigation" } as L,
   contactWord: { ru: "Связь", en: "Contact" } as L,
   allServices: { ru: "Все услуги подробно", en: "All services in detail" } as L,
-  resumeHh: { ru: "Резюме на hh.kz", en: "Resume on hh.kz" } as L,
-  resumePdf: { ru: "Резюме PDF", en: "Resume PDF" } as L,
-  resume: { ru: "Резюме", en: "Resume" } as L,
-  resumeFile: { ru: "PDF, русский", en: "PDF, English" } as L,
   topLangsLabel: { ru: "Языки в репозиториях", en: "Languages in repos" } as L,
-  copied: { ru: "Скопировано", en: "Copied" } as L,
-  phone: { ru: "Телефон", en: "Phone" } as L,
-  copyEmail: { ru: "Скопировать почту", en: "Copy email" } as L,
   backToTop: { ru: "Наверх", en: "Back to top" } as L,
   skipToContent: { ru: "К содержанию", en: "Skip to content" } as L,
   dayScheme: { ru: "Дневная схема", en: "Day scheme" } as L,
   nightScheme: { ru: "Ночная схема", en: "Night scheme" } as L,
   sceneHint: { ru: "Нажмите на станцию - перейдёте к проекту", en: "Click a station to jump to its project" } as L,
+};
+
+/* ────────────────────────────────────────────────────────────
+   Request form
+   ──────────────────────────────────────────────────────────── */
+export const leadCopy = {
+  title: { ru: "Заявка на сотрудничество", en: "Work with me" } as L,
+  /** Links that lead to the form. */
+  open: { ru: "Оставить заявку", en: "Send a request" } as L,
+  privacy: {
+    ru: "Заявка приходит мне в Telegram, на сайте она не хранится.",
+    en: "The request goes to my Telegram, this site doesn't store it.",
+  } as L,
+  labels: {
+    name: { ru: "Имя", en: "Name" },
+    contact: { ru: "Telegram, почта или телефон", en: "Telegram, email or phone" },
+    message: { ru: "О проекте или вакансии", en: "About the project or the job" },
+  } satisfies Record<string, L>,
+  missing: {
+    name: { ru: "Напишите, как к вам обращаться", en: "Tell me your name" },
+    contact: { ru: "Без контакта я не смогу ответить", en: "I can't reply without a contact" },
+    message: { ru: "Напишите пару слов о задаче", en: "Write a few words about the task" },
+  } satisfies Record<string, L>,
+  unreachable: { ru: "Нужен @username, почта или номер телефона", en: "Use a @username, an email or a phone number" } as L,
+  tooLong: { ru: "Слишком длинно, максимум символов:", en: "Too long, the most characters:" } as L,
+  send: { ru: "Отправить заявку", en: "Send request" } as L,
+  sending: { ru: "Отправляю", en: "Sending" } as L,
+  sent: {
+    ru: "Заявка отправлена. Отвечу по контакту, который вы оставили.",
+    en: "Request sent. I'll reply to the contact you left.",
+  } as L,
+  failed: {
+    ru: "Не отправилось, текст остался в форме. Попробуйте ещё раз или",
+    en: "It didn't go through, your text is still in the form. Try again or",
+  } as L,
+  tooOften: {
+    ru: "Слишком много заявок подряд. Подождите минуту или",
+    en: "Too many requests in a row. Wait a minute or",
+  } as L,
+  orTelegram: { ru: "напишите в Telegram", en: "write on Telegram" } as L,
 };

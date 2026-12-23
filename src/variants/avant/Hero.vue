@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { site, ui } from "@/data";
-import { asset } from "@/lib/asset";
+import { leadCopy, site, ui } from "@/data";
 import { lang, t } from "@/i18n";
+import { leadUrl } from "@/lib/lead/endpoint";
 import Film from "../shared/Film.vue";
 import { copy } from "./copy";
 
@@ -19,7 +19,7 @@ const words = computed(() => (lang.value === "ru" ? site.nameRu : site.name).spl
       <p class="hero__lead">{{ t(copy.lead) }}</p>
       <p class="hero__actions">
         <a class="btn btn--main" :href="site.telegramUrl" target="_blank" rel="noopener noreferrer">{{ t(copy.write) }}</a>
-        <a class="hero__resume" :href="asset(t(site.resumePdf))" target="_blank" rel="noopener" data-goal="resume">{{ t(ui.resumePdf) }}</a>
+        <a v-if="leadUrl" class="hero__request" href="#lead">{{ t(leadCopy.open) }}</a>
       </p>
     </div>
     <Film class="hero__film" name="cascade" :alt="copy.cascadeAlt" :size="[1920, 1080]" :narrow="[720, 720]" />
@@ -85,7 +85,7 @@ const words = computed(() => (lang.value === "ru" ? site.nameRu : site.name).spl
   gap: 16px 28px;
   margin-top: 24px;
 }
-.hero__resume {
+.hero__request {
   display: inline-flex;
   align-items: center;
   min-height: 44px;

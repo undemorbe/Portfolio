@@ -14,7 +14,8 @@ function prefersReduced() {
 export function scrollToHash(hash: string) {
   const el = document.querySelector(hash) as HTMLElement | null;
   if (!el) return;
-  const top = el.getBoundingClientRect().top + window.scrollY - NAV_OFFSET;
+  const margin = parseFloat(getComputedStyle(el).scrollMarginTop);
+  const top = el.getBoundingClientRect().top + window.scrollY - NAV_OFFSET - margin;
   window.scrollTo({ top, behavior: prefersReduced() ? "auto" : "smooth" });
 }
 

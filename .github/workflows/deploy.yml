@@ -35,6 +35,8 @@ jobs:
           # Public Metrica counter, configured under Settings -> Secrets and
           # variables -> Actions -> Variables. Empty in forks, analytics stay off.
           VITE_YM_ID: ${{ vars.VITE_YM_ID }}
+          # Address of the worker behind the request form (worker/). Empty: no form.
+          VITE_LEAD_URL: ${{ vars.VITE_LEAD_URL }}
 
       - uses: actions/configure-pages@v5
 

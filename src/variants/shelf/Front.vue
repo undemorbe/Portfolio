@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { site, ui } from "@/data";
-import { asset } from "@/lib/asset";
+import { leadCopy, site, ui } from "@/data";
 import { lang, t, toggleLang } from "@/i18n";
+import { leadUrl } from "@/lib/lead/endpoint";
 import StyleLinks from "@/components/StyleLinks.vue";
 import { copy } from "./copy";
 
@@ -39,7 +39,7 @@ const name = computed(() => (lang.value === "ru" ? site.nameRu : site.name));
       <p class="front__lead">{{ t(copy.lead) }}</p>
       <p class="front__actions">
         <a class="btn" :href="site.telegramUrl" target="_blank" rel="noopener noreferrer">{{ t(ui.messageTg) }}</a>
-        <a class="link link--on" :href="asset(t(site.resumePdf))" target="_blank" rel="noopener" data-goal="resume">{{ t(ui.resumePdf) }}</a>
+        <a v-if="leadUrl" class="link link--on" href="#lead">{{ t(leadCopy.open) }}</a>
       </p>
     </div>
   </header>

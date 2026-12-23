@@ -55,12 +55,14 @@ src/
   style.css           # Tailwind + токены темы + reveal
   directives/reveal.ts
   lib/                # theme, scroll (lenis), asset, analytics (Метрика)
+    lead/             # заявка: поля, проверка, отправка
   components/         # Navbar, Footer, SectionHeading, ThemeToggle, metro/*
     sections/         # Hero, About, Projects, Experience, Approach, WhyMe, …
   views/              # Home.vue, ServicesView.vue
   variants/           # avant/, shelf/ и общее для них shared/
 public/               # icon.png, og.png, robots, sitemap, manifest, images
   films/              # готовые кадры и видео 3D-сцен
+worker/               # Cloudflare Worker: заявки с сайта в Telegram
 scripts/postbuild.mjs # 404.html, переадресации старых адресов, .nojekyll
 scripts/render/       # трассировщик лучей, сцены, проверка контактов
 .github/workflows/    # деплой на GitHub Pages
@@ -74,7 +76,7 @@ npm run dev        # разработка → http://localhost:5173
 npm run build      # production → dist/
 npm run preview    # предпросмотр собранного
 npm run typecheck  # vue-tsc --noEmit
-npm test           # логика страниц и физика 3D-сцен (Node 23.6+)
+npm test           # логика страниц, воркер и физика 3D-сцен (Node 23.6+)
 ```
 
 ## 3D-сцены
@@ -96,7 +98,41 @@ scripts/render/encode.sh         # кадры → public/films/ (нужны ffmp
 ## Контент
 
 Весь контент правится в `src/data.ts` (двуязычный). Данные — из реального
-GitHub (`github.com/undemorbe`) и резюме.
+GitHub (`github.com/undemorbe`).
+
+## Заявки
+
+На сайте два способа связи: ссылка на Telegram и форма заявки. Форма отправляет
+заявку в Cloudflare Worker (`worker/`), а он пересылает её в Telegram от имени
+бота. Проверка полей общая для сайта и воркера: `src/lib/lead/lead.ts`. Воркер
+принимает запросы только с адресов из `ALLOWED_ORIGINS` и не больше трёх в
+минуту с одного IP, сами заявки нигде не хранит.
+
+Адрес воркера сайт берёт из `VITE_LEAD_URL`. Пока он не задан, форма и ссылки
+на неё в production не показываются.
+
+Настройка, один раз:
+
+1. Создать бота у [@BotFather](https://t.me/BotFather), открыть его и нажать
+   Start: первым бот написать не может.
+2. Узнать свой chat id: открыть `https://api.telegram.org/bot<токен>/getUpdates`
+   и взять `message.chat.id`.
+3. Войти в Cloudflare, задать секреты и выложить воркер:
+
+   ```bash
+   npm run worker -- login
+   npm run worker -- secret put TELEGRAM_BOT_TOKEN
+   npm run worker -- secret put TELEGRAM_CHAT_ID
+   npm run worker -- deploy
+   ```
+
+4. Адрес из вывода `deploy` записать в переменную репозитория `VITE_LEAD_URL`
+   (Settings → Secrets and variables → Actions → Variables) и перезапустить
+   деплой сайта.
+
+Локально `npm run worker -- dev` поднимает воркер на `http://localhost:8787`,
+туда же смотрит форма в `npx vite --port 5179`. Токен и chat id для него лежат в
+`worker/.dev.vars`; этот файл не коммитить, `.gitignore` в репозитории нет.
 
 ## Аналитика (Яндекс.Метрика)
 
@@ -110,9 +146,8 @@ GitHub (`github.com/undemorbe`) и резюме.
 - Форк без этой переменной собирается без аналитики.
 
 Цели (`reachGoal`) нужно один раз создать в интерфейсе Метрики с теми же
-идентификаторами: `telegram`, `email`, `email_copy`, `github`, `linkedin`,
-`hh`, `project_live`, `project_breakdown`, `station`, `line_filter`, `theme`,
-`lang`, `resume`, `style`. Запись сессий (Вебвизор) включается через `VITE_YM_WEBVISOR=true`.
+идентификаторами: `telegram`, `lead`, `github`, `project_live`,
+`project_breakdown`, `station`, `line_filter`, `theme`, `lang`, `style`. Запись сессий (Вебвизор) включается через `VITE_YM_WEBVISOR=true`.
 
 ## Деплой
 

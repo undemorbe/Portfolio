@@ -23,12 +23,8 @@ export function goal(name: Goal, params?: Record<string, unknown>) {
 
 export type Goal =
   | "telegram"
-  | "email"
-  | "email_copy"
+  | "lead"
   | "github"
-  | "linkedin"
-  | "hh"
-  | "resume"
   | "project_live"
   | "project_breakdown"
   | "station"
@@ -40,10 +36,7 @@ export type Goal =
 /** Outbound contact links are tracked once, here, by where they point. */
 function linkGoal(href: string): Goal | null {
   if (href.includes("t.me/")) return "telegram";
-  if (href.startsWith("mailto:")) return "email";
   if (href.includes("github.com")) return "github";
-  if (href.includes("linkedin.com")) return "linkedin";
-  if (href.includes("hh.kz") || href.includes("hh.ru")) return "hh";
   return null;
 }
 

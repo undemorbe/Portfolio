@@ -1,41 +1,19 @@
 <script setup lang="ts">
-import { goal } from "@/lib/analytics";
-import { computed, ref } from "vue";
-import { Send, Mail, Phone, Linkedin, Github, FileText, FileUser, ArrowUpRight, Copy, Check } from "lucide-vue-next";
+import { ref } from "vue";
+import { Send } from "lucide-vue-next";
 import { site, sections, ui } from "@/data";
 import { t } from "@/i18n";
-import { asset } from "@/lib/asset";
+import LeadForm from "@/components/LeadForm.vue";
 import SectionHeading from "@/components/SectionHeading.vue";
 
 const s = sections.contact;
-const copied = ref(false);
 const dropped = ref(false);
 
-async function copyEmail() {
-  try {
-    await navigator.clipboard.writeText(site.email);
-    goal("email_copy");
-    copied.value = true;
-    setTimeout(() => (copied.value = false), 1800);
-  } catch {
-    window.location.href = `mailto:${site.email}`;
-  }
-}
 function dropToken() {
   dropped.value = false;
   requestAnimationFrame(() => (dropped.value = true));
   setTimeout(() => (dropped.value = false), 2200);
 }
-
-const channels = computed(() => [
-  { label: "Telegram", value: `@${site.telegram}`, href: site.telegramUrl, icon: Send, line: "m2" },
-  { label: "Email", value: site.email, href: `mailto:${site.email}`, icon: Mail, line: "m1" },
-  { label: t(ui.phone), value: site.phone, href: site.phoneHref, icon: Phone, line: "m3" },
-  { label: "LinkedIn", value: "stankov-boris", href: site.linkedinUrl, icon: Linkedin, line: "m2" },
-  { label: "GitHub", value: `@${site.github}`, href: site.githubUrl, icon: Github, line: "m4" },
-  { label: t(ui.resumeHh), value: "hh.kz", href: site.hhUrl, icon: FileUser, line: "m5" },
-  { label: t(ui.resumePdf), value: t(ui.resumeFile), href: asset(t(site.resumePdf)), icon: FileText, line: "m5", goal: "resume" },
-]);
 </script>
 
 <template>
@@ -48,10 +26,6 @@ const channels = computed(() => [
             <a :href="site.telegramUrl" target="_blank" rel="noopener noreferrer" class="btn btn-primary h-14 px-7 text-base">
               <Send class="h-5 w-5" />{{ t(ui.messageTg) }}
             </a>
-            <button type="button" class="btn btn-ghost h-14 px-6" @click="copyEmail">
-              <component :is="copied ? Check : Copy" class="h-4 w-4" />
-              <span aria-live="polite">{{ copied ? t(ui.copied) : t(ui.copyEmail) }}</span>
-            </button>
           </div>
           <p v-reveal class="mt-4 text-sm text-muted-foreground">{{ t(ui.contactNote) }}</p>
         </div>
@@ -94,33 +68,35 @@ const channels = computed(() => [
         </div>
       </div>
 
-      <!-- Departure board of channels -->
-      <ul class="mt-16 grid border-t border-border sm:grid-cols-2 lg:grid-cols-4">
-        <li v-for="(c, i) in channels" :key="c.label" v-reveal="(i % 4) * 40" class="border-b border-border sm:odd:border-r lg:border-r lg:[&:nth-child(4n)]:border-r-0">
-          <a
-            :href="c.href"
-            :data-goal="c.goal"
-            :target="/^http|\.pdf$/.test(c.href) ? '_blank' : undefined"
-            :rel="/^http|\.pdf$/.test(c.href) ? 'noopener noreferrer' : undefined"
-            class="group flex items-center gap-3 px-1 py-5 sm:px-5"
-            :style="{ '--line': `var(--${c.line})` }"
-          >
-            <span class="grid h-10 w-10 flex-shrink-0 place-items-center rounded-full line-bg text-white transition-transform duration-500 group-hover:rotate-[-12deg] group-hover:scale-110">
-              <component :is="c.icon" class="h-4 w-4" />
-            </span>
-            <span class="min-w-0 flex-1">
-              <span class="block text-xs text-muted-foreground">{{ c.label }}</span>
-              <span class="block truncate font-semibold">{{ c.value }}</span>
-            </span>
-            <ArrowUpRight class="h-4 w-4 flex-shrink-0 text-muted-foreground transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground" />
-          </a>
-        </li>
-      </ul>
+      <LeadForm
+        current="metro"
+        class="lead-sign sign mt-16 grid scroll-mt-4 gap-8 p-6 sm:p-10 lg:grid-cols-12"
+        title-class="font-display text-2xl font-bold sm:text-3xl tracking-[-0.02em]"
+        button-class="btn btn-primary h-14 px-7 text-base"
+      />
     </div>
   </section>
 </template>
 
 <style scoped>
+.lead-sign {
+  --lead-line: hsl(var(--muted-foreground) / 0.6);
+  --lead-paper: hsl(var(--background));
+  --lead-muted: hsl(var(--muted-foreground));
+  --lead-problem: hsl(var(--m1));
+  --lead-radius: 14px;
+}
+.lead-sign :deep(.lead__sent) {
+  font: 600 1.5rem/1.3 var(--font-display);
+}
+@media (min-width: 1024px) {
+  .lead-sign > :deep(*) {
+    grid-column: span 5;
+  }
+  .lead-sign > :deep(* + *) {
+    grid-column: span 7;
+  }
+}
 .token {
   transform-box: fill-box;
   transform-origin: center;

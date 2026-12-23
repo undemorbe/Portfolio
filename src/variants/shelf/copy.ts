@@ -23,7 +23,6 @@ export const copy = {
   servedBy: { ru: "Вас обслуживает Борис", en: "Served by Boris" } as L,
   total: { ru: "Итого", en: "Total" } as L,
   totalValue: { ru: "7 коммерческих продуктов с 2023 года", en: "7 commercial products since 2023" } as L,
-  keepReceipt: { ru: "Чек можно забрать с собой", en: "Keep the receipt" } as L,
 
   checkout: { ru: "Касса", en: "Checkout" } as L,
   scan: { ru: "Наведите камеру телефона - откроется Telegram", en: "Point your phone camera here to open Telegram" } as L,

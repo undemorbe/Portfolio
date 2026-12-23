@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { site, ui } from "@/data";
-import { asset } from "@/lib/asset";
 import { t } from "@/i18n";
+import LeadForm from "@/components/LeadForm.vue";
 import { copy } from "./copy";
 </script>
 
@@ -12,20 +12,9 @@ import { copy } from "./copy";
     </h2>
     <p class="contact__note">{{ t(ui.contactNote) }}</p>
 
-    <ul class="contact__direct">
-      <li><a :href="`mailto:${site.email}`">{{ site.email }}</a></li>
-      <li><a :href="site.phoneHref">{{ site.phone }}</a></li>
-      <li><a :href="asset(t(site.resumePdf))" target="_blank" rel="noopener" data-goal="resume">{{ t(ui.resumePdf) }}</a></li>
-    </ul>
+    <LeadForm current="avant" title-class="display h3" button-class="btn btn--main" />
 
-    <div class="contact__foot">
-      <ul class="contact__row">
-        <li><a :href="site.githubUrl" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-        <li><a :href="site.linkedinUrl" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-        <li><a :href="site.hhUrl" target="_blank" rel="noopener noreferrer">hh.kz</a></li>
-      </ul>
-      <p>{{ t(ui.rightsReserved) }}</p>
-    </div>
+    <p class="contact__foot">{{ t(ui.rightsReserved) }}</p>
   </footer>
 </template>
 
@@ -50,47 +39,31 @@ import { copy } from "./copy";
   margin-top: 28px;
   color: var(--muted-on-dark);
 }
-.contact__direct {
+.contact .lead {
+  --lead-line: var(--chalk);
+  --lead-paper: var(--chalk);
+  --lead-ink: var(--carbon);
+  --lead-muted: var(--muted-on-dark);
+  --lead-problem: var(--vermilion);
   display: grid;
-  gap: 4px 48px;
-  margin-top: clamp(40px, 5vw, 80px);
-  font-size: clamp(20px, 2.2vw, 34px);
+  gap: 40px 64px;
+  margin-top: var(--section);
+  scroll-margin-top: 32px;
+}
+.contact .lead__sent {
+  font-size: clamp(24px, 2.2vw, 34px);
   font-weight: 600;
-}
-.contact a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-}
-.contact .contact__main a {
-  display: inline;
+  line-height: 1.25;
 }
 .contact__foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 40px;
   margin-top: var(--section);
   padding-top: 20px;
   border-top: 2px solid;
   font-size: 16px;
 }
-.contact__row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 20px;
-}
-.contact__foot a {
-  text-decoration: none;
-}
-.contact__foot a:hover {
-  text-decoration: underline;
-}
-@media (min-width: 760px) {
-  .contact__direct {
-    grid-template-columns: repeat(3, auto);
-    justify-content: space-between;
+@media (min-width: 1000px) {
+  .contact .lead {
+    grid-template-columns: 5fr 7fr;
   }
 }
 </style>

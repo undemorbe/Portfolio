@@ -2,8 +2,9 @@
 import { computed } from "vue";
 import { useRoute } from "vue-router";
 import { ArrowUp } from "lucide-vue-next";
-import { site, navLinks, ui, lines } from "@/data";
+import { leadCopy, site, navLinks, ui, lines } from "@/data";
 import { lang, t } from "@/i18n";
+import { leadUrl } from "@/lib/lead/endpoint";
 import { scrollToTop } from "@/lib/scroll";
 import StyleLinks from "@/components/StyleLinks.vue";
 
@@ -11,13 +12,6 @@ const route = useRoute();
 const onHome = computed(() => route.path === "/");
 const year = new Date().getFullYear();
 const displayName = computed(() => (lang.value === "ru" ? site.nameRu : site.name));
-const contacts = [
-  { label: "Telegram", href: site.telegramUrl },
-  { label: "GitHub", href: site.githubUrl },
-  { label: "LinkedIn", href: site.linkedinUrl },
-  { label: "hh.kz", href: site.hhUrl },
-  { label: "Email", href: `mailto:${site.email}` },
-];
 </script>
 
 <template>
@@ -42,8 +36,11 @@ const contacts = [
         <div>
           <p class="text-sm font-semibold">{{ t(ui.contactWord) }}</p>
           <ul class="mt-3 space-y-2">
-            <li v-for="c in contacts" :key="c.label">
-              <a :href="c.href" :target="c.href.startsWith('http') ? '_blank' : undefined" rel="noopener noreferrer" class="text-sm text-muted-foreground transition-colors hover:text-foreground">{{ c.label }}</a>
+            <li>
+              <a :href="site.telegramUrl" target="_blank" rel="noopener noreferrer" class="text-sm text-muted-foreground transition-colors hover:text-foreground">Telegram</a>
+            </li>
+            <li v-if="leadUrl">
+              <RouterLink :to="{ path: '/', hash: '#lead' }" class="text-sm text-muted-foreground transition-colors hover:text-foreground">{{ t(leadCopy.open) }}</RouterLink>
             </li>
           </ul>
         </div>
