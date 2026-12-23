@@ -1,0 +1,206 @@
+/*
+  Avant-garde version. Five rules keep it together:
+  paper, not a screen (flat colours, black frames, hard shadows); one tilt, 12 degrees;
+  red only where it matters; the 3D stands on the page itself; a huge headline next to calm text.
+*/
+:root {
+  --gesso: #eee7d7;
+  --carbon: #0c0c0d;
+  --klein: #1f2bff;
+  --vermilion: #ff3b12;
+  --muted: #5b574f;
+  --muted-on-dark: #b9b3a5;
+  --tilt: -12deg;
+  --gutter: clamp(16px, 3.2vw, 56px);
+  --masthead: 64px;
+  --section: clamp(88px, 11vw, 176px);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --focus: var(--klein);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  background: var(--gesso);
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: var(--masthead);
+}
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--gesso);
+  color: var(--carbon);
+  font: 400 18px/1.5 "Jost Variable", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+/* Paper grain. Skipped on phones: a blended layer over a film costs battery there. */
+@media (min-width: 760px) {
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    opacity: 0.2;
+    mix-blend-mode: multiply;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.1 -.35'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+ul,
+ol {
+  list-style: none;
+}
+img {
+  max-width: 100%;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 2px;
+}
+button {
+  font: inherit;
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+::selection {
+  background: var(--vermilion);
+  color: var(--carbon);
+}
+
+.wrap {
+  padding-inline: var(--gutter);
+}
+.display {
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.h2 {
+  font-size: clamp(52px, 11vw, 200px);
+}
+.h3 {
+  font-size: clamp(28px, 3vw, 48px);
+  line-height: 1;
+}
+.caption {
+  font-family: "Literata Variable", Georgia, serif;
+  font-style: italic;
+  font-size: 16px;
+}
+.on-carbon {
+  --focus: var(--gesso);
+  background: var(--carbon);
+  color: var(--gesso);
+}
+.on-klein {
+  --focus: var(--gesso);
+  background: var(--klein);
+  color: var(--gesso);
+}
+.on-carbon ::selection,
+.on-klein ::selection {
+  background: var(--gesso);
+  color: var(--carbon);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0 24px;
+  border: 2px solid var(--carbon);
+  background: var(--gesso);
+  color: var(--carbon);
+  box-shadow: 4px 4px 0 var(--carbon);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 160ms var(--ease), box-shadow 160ms var(--ease);
+}
+.btn--main {
+  background: var(--vermilion);
+}
+@media (hover: hover) {
+  .btn:hover {
+    transform: translate(-2px, -2px) rotate(-2deg);
+    box-shadow: 7px 7px 0 var(--carbon);
+  }
+}
+.btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 var(--carbon);
+  transition-duration: 60ms;
+}
+
+/* What was done: a filled square on the same tilt as everything else. */
+.done li {
+  position: relative;
+  padding-left: 30px;
+}
+.done li + li {
+  margin-top: 12px;
+}
+.done li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.45em;
+  width: 13px;
+  height: 13px;
+  background: currentColor;
+  transform: rotate(var(--tilt));
+}
+
+.film__toggle {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 20px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid currentColor;
+  background: transparent;
+  cursor: pointer;
+}
+
+.skip {
+  position: fixed;
+  left: 8px;
+  top: -80px;
+  z-index: 30;
+}
+.skip:focus {
+  top: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

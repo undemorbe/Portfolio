@@ -1,0 +1,217 @@
+/*
+  Supermarket version. The projects are goods: they stand on real shelves, turn around and have a label on the back.
+  Four flat colours: pistachio wall, oxblood rails, yellow for the numbers worth a look, white paper.
+*/
+:root {
+  --pistachio: #c4d8b4;
+  --shade: #abc39a;
+  --oxblood: #3b0d14;
+  --yellow: #ffd400;
+  --text: "Sofia Sans Variable", system-ui, sans-serif;
+  --display: "Sofia Sans Extra Condensed Variable", "Sofia Sans Variable", system-ui, sans-serif;
+  --gutter: clamp(16px, 2.4vw, 40px);
+  --section: clamp(72px, 8vw, 128px);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --focus: var(--oxblood);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  background: var(--pistachio);
+  -webkit-text-size-adjust: 100%;
+  scrollbar-gutter: stable;
+}
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--pistachio);
+  color: var(--oxblood);
+  font: 400 18px/1.45 var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+ul,
+ol {
+  list-style: none;
+}
+a {
+  color: inherit;
+}
+button {
+  font: inherit;
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+::selection {
+  background: var(--yellow);
+  color: var(--oxblood);
+}
+
+.wrap {
+  padding-inline: var(--gutter);
+}
+.on-oxblood {
+  --focus: var(--yellow);
+  background: var(--oxblood);
+  color: #fff;
+}
+.heading {
+  font: 900 clamp(56px, 8vw, 136px) / 0.86 var(--display);
+  text-wrap: balance;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  text-decoration: none;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+  cursor: pointer;
+}
+.link--on,
+.link:hover,
+.link[aria-current] {
+  text-decoration-line: underline;
+}
+.link--on:hover {
+  text-decoration-thickness: 4px;
+}
+.link:active {
+  transform: translateY(1px);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 24px;
+  background: var(--oxblood);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 140ms ease-out, transform 80ms ease-out;
+}
+.btn:hover {
+  background: #5a1722;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn--large {
+  min-height: 72px;
+  padding: 0 36px;
+  font-size: 24px;
+}
+
+/* A price tag: white by default, yellow when there is a number to show. */
+.tag {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #fff;
+  color: var(--oxblood);
+}
+.tag--sale {
+  background: var(--yellow);
+}
+.tag__name {
+  font: 800 clamp(20px, 6vw, 24px) / 1 var(--display);
+}
+.tag__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 4px 10px;
+  font-size: 15px;
+  line-height: 1.2;
+}
+.tag__price b {
+  white-space: nowrap;
+  font: 900 clamp(26px, 9vw, 40px) / 0.8 var(--display);
+  font-variant-numeric: tabular-nums;
+}
+.tag--sale .tag__price b {
+  font-size: 52px;
+}
+.tag__price > span {
+  flex: 1 1 100px;
+}
+
+.list li {
+  position: relative;
+  padding-left: 18px;
+}
+.list li + li {
+  margin-top: 8px;
+}
+.list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+}
+
+.film__toggle {
+  position: absolute;
+  right: 16px;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid currentColor;
+  background: none;
+  cursor: pointer;
+}
+.film__toggle:active {
+  transform: scale(0.94);
+}
+
+.skip {
+  position: fixed;
+  left: 8px;
+  top: -80px;
+  z-index: 30;
+}
+.skip:focus {
+  top: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

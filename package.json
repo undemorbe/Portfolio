@@ -8,12 +8,17 @@
     "build": "vite build && node scripts/postbuild.mjs",
     "preview": "vite preview",
     "typecheck": "vue-tsc --noEmit",
+    "test": "node --test \"src/**/*.test.js\" \"scripts/render/*.test.js\"",
     "resume": "node scripts/resume.mjs"
   },
   "dependencies": {
     "@fontsource-variable/geologica": "^5.3.0",
     "@fontsource-variable/golos-text": "^5.3.0",
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@fontsource-variable/jost": "^5.3.1",
+    "@fontsource-variable/literata": "^5.3.1",
+    "@fontsource-variable/sofia-sans": "^5.3.1",
+    "@fontsource-variable/sofia-sans-extra-condensed": "^5.3.1",
     "lucide-vue-next": "0.454.0",
     "three": "^0.169.0",
     "vue": "3.5.13",

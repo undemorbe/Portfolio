@@ -5,6 +5,7 @@ import { ArrowUp } from "lucide-vue-next";
 import { site, navLinks, ui, lines } from "@/data";
 import { lang, t } from "@/i18n";
 import { scrollToTop } from "@/lib/scroll";
+import StyleLinks from "@/components/StyleLinks.vue";
 
 const route = useRoute();
 const onHome = computed(() => route.path === "/");
@@ -50,6 +51,7 @@ const contacts = [
 
       <div class="mt-12 flex flex-col items-start justify-between gap-4 border-t border-border pt-6 text-sm text-muted-foreground sm:flex-row sm:items-center">
         <p>© {{ year }} {{ displayName }}. {{ t(ui.rightsReserved) }}</p>
+        <StyleLinks current="metro" class="flex gap-5" link-class="py-3 transition-colors hover:text-foreground aria-[current]:text-foreground aria-[current]:underline aria-[current]:underline-offset-4" />
         <button v-if="onHome" type="button" class="group inline-flex items-center gap-2 font-medium hover:text-foreground" @click="scrollToTop()">
           {{ t(ui.backToTop) }}
           <span class="grid h-8 w-8 place-items-center rounded-full border border-border transition-transform duration-300 group-hover:-translate-y-1"><ArrowUp class="h-4 w-4" /></span>

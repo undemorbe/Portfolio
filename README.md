@@ -2,11 +2,26 @@
 
 **Live:** [https://undemorbe.github.io/Portfolio/](https://undemorbe.github.io/Portfolio/)
 
+## Три стиля
+
+Один и тот же контент из `src/data.ts` в трёх оформлениях. Каждое - отдельная
+страница со своим кодом, стили друг от друга не зависят:
+
+| Адрес | Стиль |
+| --- | --- |
+| [`/`](https://undemorbe.github.io/Portfolio/) | Метро: проекты - станции на схеме линий |
+| [`/avant/`](https://undemorbe.github.io/Portfolio/avant/) | Авангард: наклон 12°, крупный гротеск, плоские цвета, 3D-сцены |
+| [`/shelf/`](https://undemorbe.github.io/Portfolio/shelf/) | Полка: проекты стоят как товары в супермаркете |
+
+Переключатель - вверху новых страниц и в подвале каждой. Список стилей лежит в
+`src/lib/styles.ts`: новый стиль добавляется туда, в `vite.config.ts` и в свою
+папку с `index.html`.
+
 ## Стек
 
 - **Vite 5** + **Vue 3** (`<script setup>`, Composition API)
 - **TypeScript**
-- **Vue Router** (две страницы: `/` и `/services`)
+- **Vue Router** (страницы `/` и `/services` основного стиля)
 - **Tailwind CSS** — дизайн-система на CSS-переменных (dark/light)
 - **Lenis** — плавный скролл (с уважением к `prefers-reduced-motion`)
 - **lucide-vue-next** — иконки
@@ -26,7 +41,8 @@
 ## Структура
 
 ```
-index.html            # entry, no-FOUC + SEO мета + JSON-LD
+index.html            # метро: entry, no-FOUC + SEO мета + JSON-LD
+avant/, shelf/        # index.html двух других стилей
 vite.config.ts        # base: /Portfolio/ в production
 src/
   main.ts             # bootstrap: тема, язык, роутер, аналитика
@@ -39,8 +55,11 @@ src/
   components/         # Navbar, Footer, SectionHeading, ThemeToggle, metro/*
     sections/         # Hero, About, Projects, Experience, Approach, WhyMe, …
   views/              # Home.vue, ServicesView.vue
+  variants/           # avant/, shelf/ и общее для них shared/
 public/               # icon.png, og.png, robots, sitemap, manifest, images
+  films/              # готовые кадры и видео 3D-сцен
 scripts/postbuild.mjs # 404.html fallback + .nojekyll
+scripts/render/       # трассировщик лучей, сцены, проверка контактов
 .github/workflows/    # деплой на GitHub Pages
 ```
 
@@ -52,6 +71,23 @@ npm run dev        # разработка → http://localhost:5173
 npm run build      # production → dist/
 npm run preview    # предпросмотр собранного
 npm run typecheck  # vue-tsc --noEmit
+npm test           # логика страниц и физика 3D-сцен (Node 23.6+)
+```
+
+## 3D-сцены
+
+Сцены новых стилей посчитаны заранее своим трассировщиком лучей на WebGL2
+(`scripts/render/`), в браузер уходят только видео и картинки. Фон рендера
+совпадает с цветом страницы, поэтому у видео не видно границ.
+
+Предметы касаются друг друга, но не пересекаются и не висят: движение считает
+`physics.js` (проверяется тестами), а `check.js` измеряет зазоры и
+проникновения в каждой сцене по тем же функциям расстояния, по которым она
+рисуется.
+
+```bash
+node scripts/render/server.mjs   # http://localhost:3310 - счёт кадров в .render/
+scripts/render/encode.sh         # кадры → public/films/ (нужны ffmpeg и cwebp)
 ```
 
 ## Контент
@@ -73,7 +109,7 @@ GitHub (`github.com/undemorbe`) и резюме.
 Цели (`reachGoal`) нужно один раз создать в интерфейсе Метрики с теми же
 идентификаторами: `telegram`, `email`, `email_copy`, `github`, `linkedin`,
 `hh`, `project_live`, `project_breakdown`, `station`, `line_filter`, `theme`,
-`lang`. Запись сессий (Вебвизор) включается через `VITE_YM_WEBVISOR=true`.
+`lang`, `resume`, `style`. Запись сессий (Вебвизор) включается через `VITE_YM_WEBVISOR=true`.
 
 ## Деплой
 

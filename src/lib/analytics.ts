@@ -34,7 +34,8 @@ export type Goal =
   | "station"
   | "line_filter"
   | "theme"
-  | "lang";
+  | "lang"
+  | "style";
 
 /** Outbound contact links are tracked once, here, by where they point. */
 function linkGoal(href: string): Goal | null {
@@ -46,7 +47,8 @@ function linkGoal(href: string): Goal | null {
   return null;
 }
 
-export function initAnalytics(router: Router) {
+/** Pages without a router (/avant/, /shelf/) report a single page view. */
+export function initAnalytics(router?: Router) {
   if (!ON) return;
 
   // Official loader, queued until tag.js arrives
@@ -63,7 +65,7 @@ export function initAnalytics(router: Router) {
   document.head.appendChild(s);
 
   window.ym(ID, "init", {
-    defer: true, // page views are sent by the router below
+    defer: true, // page views are sent below
     clickmap: true,
     trackLinks: true,
     accurateTrackBounce: true,
@@ -71,14 +73,13 @@ export function initAnalytics(router: Router) {
   });
 
   let referer = document.referrer;
-  router.afterEach((to) => {
-    // wait for the view to set document.title
-    nextTick(() => {
-      const url = new URL(router.resolve(to.fullPath).href, location.origin).href;
-      window.ym?.(ID, "hit", url, { title: document.title, referer });
-      referer = url;
-    });
-  });
+  const hit = (url: string) => {
+    window.ym?.(ID, "hit", url, { title: document.title, referer });
+    referer = url;
+  };
+  // nextTick: the view sets document.title first
+  if (router) router.afterEach((to) => nextTick(() => hit(new URL(router.resolve(to.fullPath).href, location.origin).href)));
+  else nextTick(() => hit(location.href));
 
   document.addEventListener(
     "click",
