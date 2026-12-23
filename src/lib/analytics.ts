@@ -47,7 +47,7 @@ function linkGoal(href: string): Goal | null {
   return null;
 }
 
-/** Pages without a router (/avant/, /shelf/) report a single page view. */
+/** Pages without a router (avant, shelf) report a single page view. */
 export function initAnalytics(router?: Router) {
   if (!ON) return;
 

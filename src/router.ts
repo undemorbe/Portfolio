@@ -1,10 +1,12 @@
 import { createRouter, createWebHistory } from "vue-router";
 import Home from "@/views/Home.vue";
 import ServicesView from "@/views/ServicesView.vue";
+import { asset } from "@/lib/asset";
 import { scrollToHash, scrollToTop } from "@/lib/scroll";
+import { styles } from "@/lib/styles";
 
 const router = createRouter({
-  history: createWebHistory(import.meta.env.BASE_URL),
+  history: createWebHistory(asset(styles.find((s) => s.id === "metro")!.path)),
   routes: [
     { path: "/", name: "home", component: Home },
     { path: "/services", name: "services", component: ServicesView },

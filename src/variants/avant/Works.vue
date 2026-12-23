@@ -113,17 +113,17 @@ function onToggle(event: Event, project: Project) {
 }
 @media (hover: hover) {
   .work__head:hover {
-    --focus: var(--gesso);
+    --focus: var(--chalk);
     background: var(--klein);
-    color: var(--gesso);
+    color: var(--chalk);
   }
   .work__head:hover .work__meta {
-    color: var(--gesso);
+    color: var(--chalk);
   }
 }
 .work__body {
   display: grid;
-  gap: 32px clamp(32px, 6vw, 112px);
+  gap: 32px 24px;
   padding-block: 8px clamp(40px, 5vw, 72px);
 }
 .work__body h4 {

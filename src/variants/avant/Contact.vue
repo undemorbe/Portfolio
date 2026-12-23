@@ -41,7 +41,7 @@ import { copy } from "./copy";
   color: var(--vermilion);
 }
 .contact__main a:hover {
-  color: var(--gesso);
+  color: var(--chalk);
 }
 .contact__main a:active {
   color: var(--muted-on-dark);

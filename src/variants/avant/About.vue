@@ -85,12 +85,10 @@ const facts = [
 }
 .about__photo {
   display: block;
-  width: min(100% - 10px, 440px);
+  width: min(100%, 440px);
   height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  border: 2px solid var(--carbon);
-  box-shadow: 10px 10px 0 var(--carbon);
 }
 .about__facts dt,
 .about__team b {
@@ -133,7 +131,7 @@ const facts = [
   margin-top: 0;
 }
 .about__team li::before {
-  top: 0.55em;
+  top: 0.75em;
 }
 .about__team b {
   display: block;

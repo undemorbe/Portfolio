@@ -3,11 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" href="favicon.ico" sizes="32x32" />
-    <link rel="icon" type="image/svg+xml" href="icon.svg" />
-    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-    <link rel="manifest" href="manifest.webmanifest" />
-    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#b0d0e2" />
 
     <title>Борис Станьков - Flutter-разработчик | Boris Stankov</title>
     <meta
@@ -35,18 +35,8 @@
     />
     <meta name="twitter:image" content="https://undemorbe.github.io/Portfolio/og.png" />
 
-    <!-- Prevent theme flash: saved theme, else OS preference, applied before paint -->
-    <script>
-      (function () {
-        try {
-          var t = localStorage.getItem("portfolio-theme");
-          if (t !== "dark" && t !== "light") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-          if (t === "dark") document.documentElement.classList.add("dark");
-          var l = localStorage.getItem("portfolio-lang");
-          if (l === "ru" || l === "en") document.documentElement.setAttribute("lang", l);
-        } catch (e) {}
-      })();
-    </script>
+    <link rel="preload" as="image" href="/films/cascade.webp" media="(min-width: 760px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/films/cascade-narrow.webp" media="(max-width: 759px)" fetchpriority="high" />
 
     <!-- Structured data -->
     <script type="application/ld+json">
@@ -100,6 +90,6 @@
   </head>
   <body>
     <div id="app"></div>
-    <script type="module" src="/src/main.ts"></script>
+    <script type="module" src="/src/variants/avant/main.ts"></script>
   </body>
 </html>

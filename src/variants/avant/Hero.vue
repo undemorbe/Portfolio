@@ -36,7 +36,7 @@ const words = computed(() => (lang.value === "ru" ? site.nameRu : site.name).spl
   padding-top: calc(var(--masthead) + 20px);
 }
 .hero__name {
-  font-size: 21.6vw;
+  font-size: 20.6vw;
 }
 .hero__line {
   display: block;
@@ -55,6 +55,7 @@ const words = computed(() => (lang.value === "ru" ? site.nameRu : site.name).spl
 @keyframes roll-up {
   from {
     font-weight: 300;
+    font-variation-settings: "FLAR" 0;
     transform: translateY(112%) rotate(7deg);
   }
 }
@@ -98,7 +99,7 @@ const words = computed(() => (lang.value === "ru" ? site.nameRu : site.name).spl
     padding-top: calc(var(--masthead) + 16px);
   }
   .hero__name {
-    font-size: 11.6vw;
+    font-size: 13vw;
   }
   .hero__sticker {
     right: auto;
@@ -113,6 +114,8 @@ const words = computed(() => (lang.value === "ru" ? site.nameRu : site.name).spl
 @media (min-width: 1000px) {
   .hero {
     min-height: max(100svh, 56.25vw + 24px);
+    /* The lowest board and its ball reach 18vw up from the bottom: in a short window the text pushes them down. */
+    padding-bottom: 18vw;
   }
   .hero__lead {
     max-width: min(25vw, 420px);

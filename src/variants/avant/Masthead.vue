@@ -25,7 +25,7 @@ const links = [
 </template>
 
 <style>
-/* A printed strip: text never runs through text, whatever colour field is below. */
+/* A solid strip: text never runs through text, whatever colour field is below. */
 .masthead {
   position: fixed;
   inset: 0 0 auto;
@@ -35,7 +35,7 @@ const links = [
   gap: 24px;
   height: var(--masthead);
   border-bottom: 2px solid var(--carbon);
-  background: var(--gesso);
+  background: var(--sky);
   color: var(--carbon);
   font-weight: 600;
   font-size: 16px;

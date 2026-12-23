@@ -9,20 +9,23 @@
 
 | Адрес | Стиль |
 | --- | --- |
-| [`/`](https://undemorbe.github.io/Portfolio/) | Метро: проекты - станции на схеме линий |
-| [`/avant/`](https://undemorbe.github.io/Portfolio/avant/) | Авангард: наклон 12°, крупный гротеск, плоские цвета, 3D-сцены |
+| [`/`](https://undemorbe.github.io/Portfolio/) | Авангард, основная страница: наклон 12°, плакатный шрифт, плоские цвета, 3D-сцены |
+| [`/metro/`](https://undemorbe.github.io/Portfolio/metro/) | Метро: проекты - станции на схеме линий |
 | [`/shelf/`](https://undemorbe.github.io/Portfolio/shelf/) | Полка: проекты стоят как товары в супермаркете |
 
-Переключатель - вверху новых страниц и в подвале каждой. Список стилей лежит в
-`src/lib/styles.ts`: новый стиль добавляется туда, в `vite.config.ts` и в свою
-папку с `index.html`.
+Переключатель - вверху авангарда и полки и в подвале каждой страницы. Список
+стилей лежит в `src/lib/styles.ts`: новый стиль добавляется туда, в
+`vite.config.ts` и в свою папку с `index.html`.
+
+Старые адреса `/avant/` и `/services/` ведут на новые: страницы-переадресации
+пишет `scripts/postbuild.mjs`.
 
 ## Стек
 
 - **Vite 5** + **Vue 3** (`<script setup>`, Composition API)
 - **TypeScript**
-- **Vue Router** (страницы `/` и `/services` основного стиля)
-- **Tailwind CSS** — дизайн-система на CSS-переменных (dark/light)
+- **Vue Router** (страницы `/metro/` и `/metro/services` стиля «Метро»)
+- **Tailwind CSS** (только «Метро») — дизайн-система на CSS-переменных (dark/light)
 - **Lenis** — плавный скролл (с уважением к `prefers-reduced-motion`)
 - **lucide-vue-next** — иконки
 - Анимации появления — своя директива `v-reveal` на IntersectionObserver (без тяжёлых зависимостей)
@@ -36,17 +39,17 @@
 - SEO: мета-теги, Open Graph, Twitter Cards, JSON-LD (Schema.org Person), `robots.txt`, `sitemap.xml`, `manifest.webmanifest`
 - Статический OG-образ и favicon
 - Яндекс.Метрика: SPA-хиты на каждый переход роутера, цели на контакты, проекты, фильтры метро и переключение темы
-- Деплой на GitHub Pages через GitHub Actions; SPA-fallback через `404.html`
+- Деплой на GitHub Pages через GitHub Actions; неизвестный адрес открывает основную страницу через `404.html`
 
 ## Структура
 
 ```
-index.html            # метро: entry, no-FOUC + SEO мета + JSON-LD
-avant/, shelf/        # index.html двух других стилей
+index.html            # авангард: основная страница, SEO мета + JSON-LD
+metro/, shelf/        # index.html двух других стилей
 vite.config.ts        # base: /Portfolio/ в production
 src/
-  main.ts             # bootstrap: тема, язык, роутер, аналитика
-  router.ts           # Vue Router (/, /services)
+  main.ts             # метро, bootstrap: тема, язык, роутер, аналитика
+  router.ts           # Vue Router (/metro/, /metro/services)
   i18n.ts             # реактивный язык + t()/tl()
   data.ts             # единый источник контента (RU/EN)
   style.css           # Tailwind + токены темы + reveal
@@ -58,7 +61,7 @@ src/
   variants/           # avant/, shelf/ и общее для них shared/
 public/               # icon.png, og.png, robots, sitemap, manifest, images
   films/              # готовые кадры и видео 3D-сцен
-scripts/postbuild.mjs # 404.html fallback + .nojekyll
+scripts/postbuild.mjs # 404.html, переадресации старых адресов, .nojekyll
 scripts/render/       # трассировщик лучей, сцены, проверка контактов
 .github/workflows/    # деплой на GitHub Pages
 ```

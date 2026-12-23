@@ -46,7 +46,7 @@ vec2 body(int i, vec3 p) {
 }
 void surface(int id, vec3 p, vec3 n) {
   gCoat = id == 1 ? 0.35 : 0.6;
-  if (id == 1) { gAlbedo = vec3(0.86, 0.82, 0.73); gRough = 0.4; }
+  if (id == 1) { gAlbedo = vec3(0.86, 0.86, 0.85); gRough = 0.4; }
   else if (id == 2) { gAlbedo = vec3(0.012); gRough = 0.22; }
   else if (id == 3) { gAlbedo = vec3(0.012, 0.022, 0.93); gRough = 0.2; }
   else if (id == 5) { gAlbedo = vec3(0.92, 0.045, 0.008); gRough = 0.14; }
