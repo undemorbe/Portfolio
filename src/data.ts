@@ -30,8 +30,8 @@ export const site = {
     en: "Flutter apps for iOS and Android - from architecture to release. I also cover what's around them: 3D websites, native Swift, my own server and CI/CD. So I take a product to production, not to \"works on my machine\".",
   } as L,
   shortBio: {
-    ru: "Flutter-разработчик из Санкт-Петербурга, студент ИТМО. Мобайл, веб, натив и деплой.",
-    en: "Flutter developer from Saint Petersburg, ITMO student. Mobile, web, native and deploy.",
+    ru: "Flutter-разработчик из Санкт-Петербурга, co-CEO IT-студии Milo Visual Lab, студент ИТМО. Мобайл, веб, натив и деплой.",
+    en: "Flutter developer from Saint Petersburg, co-CEO of the IT studio Milo Visual Lab, ITMO student. Mobile, web, native and deploy.",
   } as L,
   location: {
     ru: "Санкт-Петербург",
@@ -54,7 +54,7 @@ export const site = {
 
 /** Proof in the first viewport: only numbers backed by the experience below. */
 export const heroStats: { value: string; label: L }[] = [
-  { value: "7", label: { ru: "команд и заказчиков с 2023 года", en: "teams and clients since 2023" } },
+  { value: "7", label: { ru: "коммерческих продуктов с 2023 года", en: "commercial products since 2023" } },
   { value: "−50%", label: { ru: "время запуска приложения в Xouston", en: "app launch time at Xouston" } },
   { value: "590", label: { ru: "тестов в Q-Story и Neiro Peiro", en: "tests in Q-Story and Neiro Peiro" } },
 ];
@@ -92,7 +92,7 @@ export const lines: Line[] = [
       ru: "Сайты и веб-приложения: Vue, 3D на Three.js, анимация на canvas и SVG.",
       en: "Websites and web apps: Vue, 3D with Three.js, canvas and SVG motion.",
     },
-    skills: ["Vue 3", "TypeScript", "Vite", "Pinia", "Three.js", "WebGL", "Canvas", "SVG-анимация", "Tailwind", "Vitest", "Telegram Mini Apps"],
+    skills: ["Vue 3", "React / Next.js", "TypeScript", "Vite", "Pinia", "Three.js", "WebGL / GLSL", "Canvas", "SVG", "Tailwind", "Vitest", "Telegram Mini Apps"],
   },
   {
     id: "m3",
@@ -112,7 +112,7 @@ export const lines: Line[] = [
       ru: "Довожу до прода: свой VPS за nginx, CI/CD, релизы в сторы и на GitHub.",
       en: "I take it to production: my own VPS behind nginx, CI/CD, store and GitHub releases.",
     },
-    skills: ["Git", "GitHub Actions", "Docker", "nginx", "VPS", "TLS", "GitHub Pages", "Fastlane", "App Store / Google Play", "DMG-релизы", "Cloudflare", "systemd / supervisor", "ufw / fail2ban"],
+    skills: ["Git", "GitHub Actions", "Docker", "nginx", "VPS", "TLS", "GitHub Pages", "Fastlane", "App Store / Google Play", "DMG", "Cloudflare", "systemd / supervisor", "ufw / fail2ban"],
   },
   {
     id: "m5",
@@ -154,6 +154,45 @@ export type Project = {
 };
 
 const allProjects: Project[] = [
+  {
+    slug: "milo",
+    name: "Milo Visual Lab",
+    tagline: {
+      ru: "Сайт IT-студии, где я co-CEO: два стиля на сравнение, шесть языков, заявки в Telegram и 3D, посчитанное своим трассировщиком лучей.",
+      en: "The site of the IT studio I co-run: two styles to compare, six languages, briefs in Telegram and 3D computed by my own path tracer.",
+    },
+    year: "2026",
+    status: { ru: "Стартап · демо онлайн", en: "Startup · live demo" },
+    lines: ["m2", "m4"],
+    problem: {
+      ru: "Студия продаёт дизайн, поэтому её сайт - первая работа в портфолио. Он должен запоминаться и при этом открываться быстро на любом телефоне.",
+      en: "The studio sells design, so its own site is the first piece in the portfolio. It has to be memorable and still open fast on any phone.",
+    },
+    solution: {
+      ru: "Два полных варианта: авангардный с крупной типографикой и 3D-диорама. Объёмные сцены авангардной версии посчитаны заранее и лежат в странице как видео на фоне точно в цвет секции, поэтому 3D-движок в браузер не грузится.",
+      en: "Two complete versions: an avant-garde one with huge type and a 3D diorama. The avant-garde scenes are rendered in advance and sit in the page as video on the exact section colour, so no 3D engine is loaded in the browser.",
+    },
+    highlights: {
+      ru: [
+        "Трассировщик лучей на WebGL2 и GLSL: свет, мягкие тени, стекло и лак без сторонних рендеров",
+        "Английский, русский, украинский, французский, немецкий и итальянский",
+        "Заявка уходит через Cloudflare Worker, под каждый бриф создаётся тема в Telegram",
+        "Четыре концепта редизайна, сделанных без заказа: Arngren, Kalustyan's, Peter Pan Bus и NYPL",
+        "Схемы на Zod, unit-тесты на Vitest и сквозные на Playwright",
+      ],
+      en: [
+        "A path tracer on WebGL2 and GLSL: light, soft shadows, glass and lacquer with no third-party renderer",
+        "English, Russian, Ukrainian, French, German and Italian",
+        "Briefs go through a Cloudflare Worker, each one opens its own Telegram topic",
+        "Four unsolicited redesign concepts: Arngren, Kalustyan's, Peter Pan Bus and NYPL",
+        "Zod schemas, unit tests on Vitest and end-to-end tests on Playwright",
+      ],
+    },
+    metric: { value: "6", label: { ru: "языков у сайта и формы заявки", en: "languages for the site and the brief form" } },
+    stack: ["Next.js", "React", "TypeScript", "WebGL / GLSL", "Cloudflare Workers", "Zod", "Vitest", "Playwright"],
+    githubUrl: "https://github.com/undemorbe/milostudio",
+    liveUrl: "https://undemorbe.github.io/milostudio/",
+  },
   {
     slug: "wallpap",
     name: "Wallpap",
@@ -231,40 +270,42 @@ const allProjects: Project[] = [
     slug: "ruai",
     name: "ruAI",
     tagline: {
-      ru: "Фронтенд AI-чата на русском без VPN: 7 вариантов лендинга, чат со стримингом ответа, тарифы и оформление оплаты.",
-      en: "The frontend of a Russian-language AI chat without a VPN: 7 landing variants, a streaming chat, plans and checkout.",
+      ru: "AI-чат на русском без VPN: лендинг из 14 000 частиц, чат со стримингом ответа, тарифы с оплатой и отдельная админка.",
+      en: "A Russian-language AI chat without a VPN: a landing page made of 14,000 particles, a streaming chat, plans with checkout and a separate admin.",
     },
     year: "2026",
     status: { ru: "В разработке · демо онлайн", en: "In progress · live demo" },
     lines: ["m2", "m4"],
     problem: {
-      ru: "AI-сервису нужен лендинг, который не похож на десятки одинаковых, и сразу рабочий клиент: чат, тарифы, оплата. Бэкенда ещё нет, а фронт должен быть к нему готов.",
-      en: "An AI service needs a landing page unlike dozens of identical ones, plus a working client right away: chat, plans, payment. There's no backend yet, and the frontend has to be ready for it.",
+      ru: "AI-сервису нужен лендинг, который не похож на десятки одинаковых, и сразу рабочий клиент: чат, тарифы, оплата. Чат должен быть готов к бэкенду, который подключат позже.",
+      en: "An AI service needs a landing page unlike dozens of identical ones, plus a working client right away: chat, plans, payment. The chat has to be ready for a backend that gets plugged in later.",
     },
     solution: {
-      ru: "7 вариантов первого экрана: от 3D-сферы на WebGL-шейдере до 14 000 частиц, которые собираются в слова, и 3D-клавиатуры, переводящей английскую раскладку в русскую. Чат со стримингом ответа, тарифы и оформление оплаты картой, СБП и SberPay.",
-      en: "7 first-screen variants: from a 3D sphere on a WebGL shader to 14,000 particles forming words and a 3D keyboard that converts the English layout to Russian. A streaming chat, plans and checkout by card, SBP and SberPay.",
+      ru: "Из 7 направлений выбрали «Слова из частиц»: 14 000 частиц собираются в слова, курсор их раздвигает, а своё слово можно сразу отправить в чат. Остальные шесть остались в архиве с переключателем. Плюс чат со стримингом, тарифы с фото и изображениями, оплата картой, СБП и SberPay.",
+      en: "Out of 7 directions we picked \"Words from particles\": 14,000 particles gather into words, the cursor pushes them apart, and your own word goes straight to the chat. The other six stay in an archive with a switcher. Plus a streaming chat, plans with photos and images, and checkout by card, SBP and SberPay.",
     },
     architecture: {
-      ru: "Сервисы описаны контрактами AuthService / ChatService / BillingService: сейчас работают моки в браузере, REST-реализация включается переменной окружения - интерфейс при этом не меняется. Состояние на Pinia, three.js грузится отдельным чанком только для 3D-вариантов.",
-      en: "Services are defined as AuthService / ChatService / BillingService contracts: browser mocks run today, and the REST implementation switches on with an env variable - the UI doesn't change. State on Pinia; three.js loads as a separate chunk only for the 3D variants.",
+      ru: "Сервисы описаны контрактами AuthService / ChatService / BillingService: сейчас работают моки в браузере, REST-реализация включается переменной окружения - интерфейс при этом не меняется. Админка - отдельная сборка со своим API на Fastify и SQLite.",
+      en: "Services are defined as AuthService / ChatService / BillingService contracts: browser mocks run today, and the REST implementation switches on with an env variable - the UI doesn't change. The admin is a separate build with its own API on Fastify and SQLite.",
     },
     highlights: {
       ru: [
-        "7 лендингов: ?v=1…7 или переключатель внизу, выбор запоминается",
-        "3D на three.js: шейдерная сфера, 14 000 частиц, клавиатура-переводчик",
-        "Чат со стримингом ответа, оформление оплаты и поллинг статуса платежа",
+        "Лендинг на three.js: 14 000 частиц складываются в слова, three.js в отдельном чанке",
+        "Архив из 6 направлений: сфера на шейдере, живой чат, 3D-клавиатура и другие",
+        "Чат со стримингом ответа и фото, оформление оплаты и поллинг статуса платежа",
+        "Админка с двухфакторным входом, журналом действий и отчётами",
         "TypeScript, Pinia, Vue Router, Vitest, ESLint, CI и деплой на GitHub Pages",
       ],
       en: [
-        "7 landings: ?v=1…7 or a switcher at the bottom, the choice is remembered",
-        "3D on three.js: a shader sphere, 14,000 particles, a layout-converting keyboard",
-        "A streaming chat, checkout and payment status polling",
+        "A three.js landing: 14,000 particles form words, three.js sits in its own chunk",
+        "An archive of 6 directions: a shader sphere, a live chat, a 3D keyboard and more",
+        "A streaming chat with photos, checkout and payment status polling",
+        "An admin with two-factor sign-in, an action log and reports",
         "TypeScript, Pinia, Vue Router, Vitest, ESLint, CI and GitHub Pages deploy",
       ],
     },
     metric: { value: "7", label: { ru: "вариантов лендинга - от шейдера до 14 000 частиц", en: "landing variants - from a shader to 14,000 particles" } },
-    stack: ["Vue 3", "TypeScript", "Vite", "Pinia", "Three.js", "Vitest", "GitHub Actions"],
+    stack: ["Vue 3", "TypeScript", "Vite", "Pinia", "Three.js", "Fastify", "SQLite", "Vitest", "GitHub Actions"],
     githubUrl: "https://github.com/undemorbe/ruAI",
     liveUrl: "https://undemorbe.github.io/ruAI/",
   },
@@ -327,17 +368,21 @@ const allProjects: Project[] = [
       ru: [
         "Процедурное 3D, отдельный чанк - главная грузится быстро",
         "Иллюстрации букетов и пакетиков семян в SVG, без картинок",
-        "Страницы букетов и семян, выбор семечка в стаканчик",
+        "Мобильное веб-приложение: букеты, растения и трекер «Мой стаканчик» с датой посадки",
+        "QR-ссылки со стаканчика на страницу растения, админка с предпросмотром и счётчиком сканирований",
+        "Бэкенд на чистом node:http без зависимостей; каждая страница пререндерится в HTML",
         "Заказ сохраняется в браузере и уходит в Telegram одним сообщением",
       ],
       en: [
         "Procedural 3D in a separate chunk - the home page stays fast",
         "Bouquet and seed-pack illustrations in SVG, no images",
-        "Bouquet and seed pages, choosing the seed for the cup",
+        "A mobile web app: bouquets, plants and a \"My cup\" tracker with the planting date",
+        "QR links from the cup to the plant page, an admin with previews and a scan counter",
+        "A backend on plain node:http with no dependencies; every page is prerendered to HTML",
         "The order is saved in the browser and sent to Telegram in one message",
       ],
     },
-    stack: ["Vue 3", "Vite", "Three.js", "SVG", "Fontsource", "GitHub Pages"],
+    stack: ["Vue 3", "Vite", "Three.js", "SVG", "Node.js", "Vitest", "GitHub Pages"],
     githubUrl: "https://github.com/undemorbe/flower-cup",
     liveUrl: "https://undemorbe.github.io/flower-cup/",
   },
@@ -356,8 +401,8 @@ const allProjects: Project[] = [
       en: "Families keep shopping in notes and chats: duplicates, forgotten items, \"did anyone grab the milk?\". A plain list has no idea what you're cooking.",
     },
     solution: {
-      ru: "Общий realtime-список с привязкой позиций к участникам. Вставляешь ссылку на рецепт - ингредиенты разбираются и добавляются без дублей. Плюс подсказки «пора докупить» по истории.",
-      en: "A shared realtime list where items belong to members. Paste a recipe link and ingredients get parsed and added without duplicates, plus \"time to restock\" hints based on history.",
+      ru: "Общий realtime-список с привязкой позиций к участникам. Вставляешь ссылку на рецепт или видео - ингредиенты разбираются и добавляются без дублей. Плюс подсказки «пора докупить» по истории, чат Pora AI и веб-версия с теми же аккаунтами.",
+      en: "A shared realtime list where items belong to members. Paste a recipe or video link and ingredients get parsed and added without duplicates. Plus \"time to restock\" hints based on history, the Pora AI chat and a web version with the same accounts.",
     },
     architecture: {
       ru: "Clean Architecture с разбиением по фичам (data / domain / presentation внутри каждой). Общая инфраструктура, тема и роутинг вынесены отдельно, модели, роуты и сторы - на кодогенерации.",
@@ -366,14 +411,18 @@ const allProjects: Project[] = [
     highlights: {
       ru: [
         "Двухфазный запуск: синхронная критическая инициализация + асинхронный bootstrap под splash",
-        "Отдельный сервис превращает ссылку на рецепт в список ингредиентов",
-        "Realtime-синхронизация между участниками поверх WebSockets",
+        "Импорт рецептов с сайтов, YouTube и из меню «Поделиться» сразу в нужный список",
+        "Виджет, быстрые действия, Material You и Live Activity на iOS",
+        "Realtime-синхронизация между участниками поверх WebSockets, API на Go",
+        "Веб-версия и админка с аналитикой на Vue 3 и TypeScript",
         "CI/CD на GitHub Actions: проверка PR и автосборка Android-релиза",
       ],
       en: [
         "Two-phase startup: critical sync init + async bootstrap under a splash gate",
-        "A separate service turns a recipe link into an ingredient list",
-        "Realtime sync between members over WebSockets",
+        "Recipe import from websites, YouTube and the share sheet straight into a list",
+        "A home widget, quick actions, Material You and iOS Live Activity",
+        "Realtime sync between members over WebSockets, an API in Go",
+        "A web version and an analytics admin on Vue 3 and TypeScript",
         "CI/CD on GitHub Actions: PR checks and an automatic Android release build",
       ],
     },
@@ -381,7 +430,7 @@ const allProjects: Project[] = [
       ru: "Как встроить парсинг в доменный слой с чистыми контрактами, а не прикручивать фичу сверху.",
       en: "How to build parsing into the domain layer with clean contracts instead of bolting a feature on top.",
     },
-    stack: ["Flutter", "MobX", "GetIt", "AutoRoute", "Dio + Retrofit", "Hive", "FCM", "WebSockets"],
+    stack: ["Flutter", "MobX", "GetIt", "AutoRoute", "Dio + Retrofit", "Hive", "FCM", "WebSockets", "Go", "Vue 3"],
     githubUrl: "https://github.com/undemorbe/PORA",
   },
   {
@@ -639,16 +688,16 @@ const allProjects: Project[] = [
       ru: "Маркетплейс услуг без посредников: карточки, отклики, встроенный realtime-мессенджер и рейтинги. Весь Flutter-клиент написал я.",
       en: "A service marketplace with no middleman: listings, responses, a built-in realtime messenger and ratings. I wrote the whole Flutter client.",
     },
-    year: "2026",
-    status: { ru: "Стартап в паре · Flutter-клиент", en: "Two-person startup · Flutter client" },
+    year: "2024-2026",
+    status: { ru: "Стартап · менеджмент и Flutter-клиент", en: "Startup · management and Flutter client" },
     lines: ["m1", "m5"],
     problem: {
       ru: "Агрегаторы услуг берут 15-30% комиссии, а переписка уходит в сторонние мессенджеры - контекст сделки теряется.",
       en: "Service aggregators take a 15-30% fee, and chats move to outside messengers - the deal loses its context.",
     },
     solution: {
-      ru: "Мобильный клиент, где отклик сразу открывает чат по карточке: WebSocket-мессенджер с историей и фото, вход по телефону и OTP, отзывы и статусы сделки. Бэкенд делал напарник, клиент целиком - я.",
-      en: "A mobile client where a response opens a chat tied to the listing: a WebSocket messenger with history and photos, phone + OTP sign-in, reviews and deal statuses. My partner built the backend, I built the whole client.",
+      ru: "Мобильный клиент, где отклик сразу открывает чат по карточке: WebSocket-мессенджер с историей и фото, вход по телефону и OTP, отзывы и статусы сделки. Я вёл бэклог и релизы и целиком написал клиент, бэкенд делал напарник.",
+      en: "A mobile client where a response opens a chat tied to the listing: a WebSocket messenger with history and photos, phone + OTP sign-in, reviews and deal statuses. I ran the backlog and releases and wrote the whole client; my partner built the backend.",
     },
     architecture: {
       ru: "Clean Architecture по фичам, MobX-сторы на кодогенерации, GetIt и GoRouter. Единый HTTP-слой на Dio с автообновлением токена, Hive для офлайна и счётчиков непрочитанного.",
@@ -674,7 +723,7 @@ const allProjects: Project[] = [
 ];
 
 /** Commercial work with measured results first: that's what a hiring team scans for. */
-const ORDER = ["tg-mini-app", "xouston", "q-story", "korst", "pora", "wallpap", "budini-coffee", "ruai", "frontend-roadmap", "flower-cup", "dirigible", "arys", "hornet"];
+const ORDER = ["tg-mini-app", "milo", "xouston", "q-story", "korst", "pora", "wallpap", "budini-coffee", "ruai", "frontend-roadmap", "flower-cup", "dirigible", "arys", "hornet"];
 export const projects: Project[] = ORDER.map((slug) => allProjects.find((p) => p.slug === slug)!);
 
 /* ────────────────────────────────────────────────────────────
@@ -695,6 +744,34 @@ export type ExperienceItem = {
 };
 
 export const experience: ExperienceItem[] = [
+  {
+    company: "Milo Visual Lab",
+    role: { ru: "Co-CEO", en: "Co-CEO" },
+    location: { ru: "Стартап · IT-студия", en: "Startup · IT studio" },
+    period: { ru: "Дек 2026 - сейчас", en: "Dec 2026 - now" },
+    duration: { ru: "", en: "" },
+    summary: {
+      ru: "Запускаем IT-студию: переделываем сайты, собираем новые с нуля и делаем приложения на Swift, Kotlin и Flutter. Сайт студии полностью на мне.",
+      en: "We're launching an IT studio: we redesign websites, build new ones from scratch and make apps in Swift, Kotlin and Flutter. The studio's site is all mine.",
+    },
+    points: {
+      ru: [
+        "Сделал сайт студии в двух стилях, на шести языках",
+        "Написал трассировщик лучей на GLSL: 3D считается заранее, поэтому страница не тянет 3D-движок",
+        "Приём заявок: Cloudflare Worker проверяет бриф и открывает под него тему в Telegram",
+        "Собрал четыре концепта редизайна, чтобы показывать подход студии на живых примерах",
+      ],
+      en: [
+        "Built the studio's site in two styles and six languages",
+        "Wrote a path tracer in GLSL: 3D is computed in advance, so the page loads no 3D engine",
+        "Brief intake: a Cloudflare Worker checks the brief and opens a Telegram topic for it",
+        "Made four redesign concepts to show the studio's approach on real examples",
+      ],
+    },
+    tags: ["Next.js", "WebGL / GLSL", "Cloudflare Workers", "Product"],
+    line: "m2",
+    url: "https://undemorbe.github.io/milostudio/",
+  },
   {
     company: "Neiro Peiro",
     role: { ru: "Flutter / full-stack разработчик", en: "Flutter / Full-stack Developer" },
@@ -739,14 +816,14 @@ export const experience: ExperienceItem[] = [
       ru: [
         "dirigible.community: перенёс сайт НКО с Craftum на свой генератор на Python, дизайн-система, валидатор сборки, редиректы",
         "annasilni.com (Tilda): аудит, адаптив 9 страниц на 8 ширинах без единой проблемы, английская версия из 8 страниц",
-        "ruAI: 7 вариантов лендинга на WebGL и three.js, чат со стримингом, оплата картой, СБП и SberPay",
+        "ruAI: лендинг из 14 000 частиц, чат со стримингом, оплата картой, СБП и SberPay, админка на Fastify и SQLite",
         "Flower Cup, Frontend Metro, концепт Будини: процедурное 3D, учебник со 165 задачами, 3D scroll-video",
         "Деплой на GitHub Pages и VPS за nginx, CI/CD на GitHub Actions",
       ],
       en: [
         "dirigible.community: moved an NGO site off Craftum onto my own Python generator, design system, build validator, redirects",
         "annasilni.com (Tilda): audit, 9 pages made responsive at 8 widths with zero issues, an 8-page English version",
-        "ruAI: 7 landing variants with WebGL and three.js, a streaming chat, card, SBP and SberPay checkout",
+        "ruAI: a landing page of 14,000 particles, a streaming chat, card, SBP and SberPay checkout, an admin on Fastify and SQLite",
         "Flower Cup, Frontend Metro, the Budini concept: procedural 3D, a textbook with 165 tasks, a 3D scroll-video",
         "Deploy to GitHub Pages and a VPS behind nginx, CI/CD on GitHub Actions",
       ],
@@ -813,6 +890,35 @@ export const experience: ExperienceItem[] = [
     line: "m1",
   },
   {
+    company: "KORST",
+    role: { ru: "Project Manager / мобильный разработчик", en: "Project Manager / Mobile Developer" },
+    location: { ru: "Стартап · маркетплейс услуг", en: "Startup · service marketplace" },
+    period: { ru: "Ноя 2024 - Ноя 2025", en: "Nov 2024 - Nov 2025" },
+    duration: { ru: "1 год", en: "1 yr" },
+    summary: {
+      ru: "Вёл разработку маркетплейса услуг и сам писал Flutter-клиент.",
+      en: "Ran the development of a service marketplace and wrote the Flutter client myself.",
+    },
+    points: {
+      ru: [
+        "Вёл бэклог, планировал спринты и релизы, ставил задачи бэкенду и дизайну, принимал работу",
+        "Превращал идеи основателей в требования: сценарии заказчика и исполнителя, карточка услуги, отклики, рейтинг",
+        "Scrum для фич и Kanban для багов, регулярные демо для основателей",
+        "Flutter-клиент: каталог с поиском и фильтрами, профили, заявки, чат и push-уведомления",
+        "Согласовывал API-контракты между клиентом и бэкендом",
+      ],
+      en: [
+        "Ran the backlog, planned sprints and releases, set tasks for backend and design, accepted the work",
+        "Turned the founders' ideas into requirements: customer and contractor flows, the listing, responses, ratings",
+        "Scrum for features and Kanban for bugs, regular demos for the founders",
+        "The Flutter client: a catalogue with search and filters, profiles, requests, chat and push notifications",
+        "Agreed on API contracts between the client and the backend",
+      ],
+    },
+    tags: ["Flutter", "Scrum / Kanban", "Backlog", "API"],
+    line: "m1",
+  },
+  {
     company: "Arys",
     role: { ru: "Flutter-разработчик", en: "Flutter Developer" },
     location: { ru: "Петропавловск · бьюти", en: "Petropavlovsk · beauty" },
@@ -871,8 +977,8 @@ export const experience: ExperienceItem[] = [
     period: { ru: "Июн - Сен 2023", en: "Jun - Sep 2023" },
     duration: { ru: "4 мес", en: "4 mo" },
     summary: {
-      ru: "Первые боевые задачи на Flutter: начало линии.",
-      en: "My first real Flutter tasks: where the line begins.",
+      ru: "Первые боевые задачи на Flutter.",
+      en: "My first real Flutter tasks.",
     },
     points: {
       ru: [
@@ -1054,7 +1160,7 @@ export type Advantage = { title: L; description: L };
 
 export const advantages: Advantage[] = [
   { title: { ru: "Отвечаю за продукт целиком", en: "I own the whole product" }, description: { ru: "Код, сборка, деплой, релиз. Понимаю, что происходит после «git push».", en: "Code, build, deploy, release. I know what happens after \"git push\"." } },
-  { title: { ru: "Быстро вхожу в чужой код", en: "I get into other people's code fast" }, description: { ru: "Семь команд и заказчиков с 2023 года. Незнакомый стек не пугает - Swift-приложение под macOS тому пример.", en: "Seven teams and clients since 2023. An unfamiliar stack doesn't scare me - a Swift macOS app is proof." } },
+  { title: { ru: "Быстро вхожу в чужой код", en: "I get into other people's code fast" }, description: { ru: "Семь коммерческих продуктов с 2023 года. Незнакомый стек не пугает - Swift-приложение под macOS тому пример.", en: "Seven commercial products since 2023. An unfamiliar stack doesn't scare me - a Swift macOS app is proof." } },
   { title: { ru: "Довожу до конца", en: "I finish what I start" }, description: { ru: "Не останавливаюсь на «вроде работает». Фича готова, когда она в проде.", en: "I don't stop at \"seems to work\". A feature is done when it's in production." } },
   { title: { ru: "Измеряю результат", en: "I measure results" }, description: { ru: "−50% к старту видно в профайлере, а не на словах.", en: "−50% startup shows up in the profiler, not just on paper." } },
   { title: { ru: "Делаю интерфейсы живыми", en: "I make interfaces feel alive" }, description: { ru: "Анимация, 3D, кастомные переходы - и без потери FPS.", en: "Motion, 3D, custom transitions - without dropping frames." } },
@@ -1066,15 +1172,15 @@ export const advantages: Advantage[] = [
    ──────────────────────────────────────────────────────────── */
 
 export const githubMeta = {
-  publicRepos: 40,
-  updated: { ru: "ноябрь 2026", en: "November 2026" } as L,
-  topLanguages: ["Dart", "Vue", "Swift", "TypeScript", "Python", "C++"],
+  publicRepos: 46,
+  updated: { ru: "декабрь 2026", en: "December 2026" } as L,
+  topLanguages: ["Dart", "TypeScript", "Vue", "Swift", "Python", "Go", "C++"],
   featuredRepos: [
     { name: "wallpap", desc: { ru: "Видео-обои для macOS 26 и 27", en: "Video wallpapers for macOS 26 & 27" }, lang: "Swift", line: "m3" },
     { name: "PORA", desc: { ru: "Семейный список покупок с разбором рецептов", en: "Family shopping list with recipe parsing" }, lang: "Dart", line: "m1" },
     { name: "budini-coffee", desc: { ru: "Сайт кофейни с 3D scroll-video", en: "Coffee shop site with 3D scroll-video" }, lang: "Vue", line: "m2" },
     { name: "flower-cup", desc: { ru: "Сайт эко-стартапа с процедурным 3D", en: "Eco-startup site with procedural 3D" }, lang: "Vue", line: "m2" },
-    { name: "hornet", desc: { ru: "Галерея на BLoC и GoRouter", en: "Gallery on BLoC and GoRouter" }, lang: "Dart", line: "m1" },
+    { name: "milostudio", desc: { ru: "Сайт IT-студии со своим трассировщиком лучей", en: "IT studio site with its own path tracer" }, lang: "TypeScript", line: "m2" },
     { name: "dirigible_community", desc: { ru: "Сайт НКО на своём генераторе", en: "NGO site on my own generator" }, lang: "Python", line: "m4" },
   ] as { name: string; desc: L; lang: string; line: LineId }[],
 };
@@ -1110,8 +1216,8 @@ export const sections: Record<string, { title: L; description?: L }> = {
   experience: {
     title: { ru: "Маршрут", en: "The route" },
     description: {
-      ru: "Больше двух лет коммерческой разработки: от стажёра до самостоятельных проектов.",
-      en: "Over two years of commercial work: from intern to running projects on my own.",
+      ru: "Три года коммерческой разработки: от стажёра до co-CEO своей студии.",
+      en: "Three years of commercial work: from intern to co-CEO of my own studio.",
     },
   },
   approach: {
@@ -1158,6 +1264,7 @@ export const announcements: L[] = [
   { ru: "Q-Story - история вокруг вас", en: "Q-Story - history all around you" },
   { ru: "KORST - маркетплейс с живым чатом", en: "KORST - a marketplace with live chat" },
   { ru: "Neiro Peiro - нейросети в Telegram", en: "Neiro Peiro - neural networks in Telegram" },
+  { ru: "Milo Visual Lab - студия, где я co-CEO", en: "Milo Visual Lab - the studio I co-run" },
   { ru: "Конечная - ваш проект", en: "Terminus - your project" },
 ];
 
@@ -1195,8 +1302,8 @@ export const ui = {
     en: "Since 2023 I've gone from an intern building screens from Figma to someone who designs client architecture from scratch. The main lesson: most problems are born not in the code but in decisions made before it.",
   } as L,
   aboutP3: {
-    ru: "В 2026-м линии разошлись: Telegram Mini App для AI-бота с бэкендом на Python и Node, сайты с 3D-сценами, нативное macOS-приложение на Swift, свои серверы за nginx. Мне нравится, когда результат можно потрогать - и измерить в профайлере.",
-    en: "In 2026 the lines branched out: a Telegram Mini App for an AI bot with a Python and Node backend, 3D websites, a native macOS app in Swift, my own servers behind nginx. I like results you can touch - and measure in a profiler.",
+    ru: "В 2026-м линии разошлись: Telegram Mini App для AI-бота с бэкендом на Python и Node, сайты с 3D-сценами, нативное macOS-приложение на Swift, свои серверы за nginx. А в декабре мы запустили IT-студию Milo Visual Lab, где я co-CEO. Мне нравится, когда результат можно потрогать - и измерить в профайлере.",
+    en: "In 2026 the lines branched out: a Telegram Mini App for an AI bot with a Python and Node backend, 3D websites, a native macOS app in Swift, my own servers behind nginx. And in December we launched the IT studio Milo Visual Lab, where I'm co-CEO. I like results you can touch - and measure in a profiler.",
   } as L,
   factEducation: { ru: "Учёба", en: "Education" } as L,
   factEducationValue: { ru: "ИТМО, прикладная информатика: мобильные и сетевые технологии (бакалавр, 2029) · Облачная академия Yandex: DevOps и облака", en: "ITMO, Applied Informatics: mobile & network technologies (BSc, 2029) · Yandex Cloud Academy: DevOps and cloud" } as L,

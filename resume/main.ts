@@ -20,7 +20,7 @@ const trl = (v: { ru: string[]; en: string[] }) => v[lang];
 /** Data strings that read better translated in the CV. */
 const MAP: Record<Lang, Record<string, string>> = {
   ru: { Startup: "Стартап", Freelance: "Фриланс" },
-  en: { "ЦСиГН": "CSiGN", "SVG-анимация": "SVG animation", "DMG-релизы": "DMG releases" },
+  en: { "ЦСиГН": "CSiGN" },
 };
 const loc = (s: string) => MAP[lang][s] ?? s;
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -32,7 +32,7 @@ const T = {
     place: "Санкт-Петербург · готов к переезду в Москву · разрешение на работу в России и Казахстане",
     summary: "Коротко",
     summaryText:
-      "Flutter-разработчик, 2+ года коммерческого опыта: медтех, культура, AI-сервис, запись и доставка. Работу над фичей начинаю с архитектуры и границ модулей, потом сетевой слой, кэш, карты и realtime. Сам выпускаю сборки в сторы и довожу продукт до прода: сайты на Vue и Three.js, нативный Swift, бэкенд на Python и Node, VPS за nginx.",
+      "Flutter-разработчик, 3 года коммерческого опыта в семи продуктах: медтех, культура, AI-сервис, маркетплейс, запись и доставка. Сейчас ещё и co-CEO IT-студии Milo Visual Lab. Работу над фичей начинаю с архитектуры и границ модулей, потом сетевой слой, кэш, карты и realtime. Сам выпускаю сборки в сторы и довожу продукт до прода: сайты на Vue и Three.js, нативный Swift, бэкенд на Python и Node, VPS за nginx.",
     route: "Маршрут",
     skills: "Линии",
     projects: "Станции вне маршрута",
@@ -42,7 +42,7 @@ const T = {
     next: "Следующая станция",
     nextText: "ваш проект",
     more: "Все проекты с разбором и кодом",
-    updated: "Обновлено: ноябрь 2026",
+    updated: "Обновлено: декабрь 2026",
   },
   en: {
     pass: "Transit pass",
@@ -50,7 +50,7 @@ const T = {
     place: "Saint Petersburg · open to relocating to Moscow · work permit for Russia and Kazakhstan",
     summary: "Summary",
     summaryText:
-      "Flutter developer with 2+ years of commercial experience: medtech, culture, an AI service, booking and delivery. I start a feature from architecture and module boundaries, then the network layer, caching, maps and realtime. I ship store builds myself and take products all the way to production: Vue and Three.js websites, native Swift, a Python and Node backend, a VPS behind nginx.",
+      "Flutter developer with 3 years of commercial experience across seven products: medtech, culture, an AI service, a marketplace, booking and delivery. Also co-CEO of the IT studio Milo Visual Lab. I start a feature from architecture and module boundaries, then the network layer, caching, maps and realtime. I ship store builds myself and take products all the way to production: Vue and Three.js websites, native Swift, a Python and Node backend, a VPS behind nginx.",
     route: "The route",
     skills: "Lines",
     projects: "Stations off the route",
@@ -60,7 +60,7 @@ const T = {
     next: "Next station",
     nextText: "your project",
     more: "Every project with a breakdown and code",
-    updated: "Updated: November 2026",
+    updated: "Updated: December 2026",
   },
 }[lang];
 
@@ -76,7 +76,7 @@ const contacts: { k: string; v: string; h: string; line: LineId }[] = [
 ];
 
 /** Projects not already told through a job on the route. */
-const offRoute = ["korst", "pora", "wallpap", "ruai", "frontend-roadmap", "flower-cup", "budini-coffee", "hornet"]
+const offRoute = ["pora", "wallpap", "ruai", "frontend-roadmap", "flower-cup", "budini-coffee", "hornet"]
   .map((s) => projects.find((p) => p.slug === s))
   .filter((p): p is (typeof projects)[number] => !!p);
 

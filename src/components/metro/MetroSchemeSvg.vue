@@ -32,7 +32,7 @@ const stops = computed(() =>
 </script>
 
 <template>
-  <svg viewBox="0 0 840 440" class="h-full w-full" role="img" aria-label="Схема проектов: пять линий и десять станций">
+  <svg viewBox="0 0 840 440" class="h-full w-full" role="img" :aria-label="`Схема проектов: ${linePaths.length} линий, ${stations.length} станций`">
     <path :d="riverD" fill="none" stroke="hsl(var(--surface-2))" stroke-width="64" stroke-linecap="round" />
     <path
       v-for="p in paths"
