@@ -11,45 +11,47 @@ function onToggle(event: Event, project: Project) {
 
 <template>
   <section id="works" class="works">
-    <h2 class="display h2 wrap">{{ t(copy.works) }}</h2>
+    <h2 class="display h2 wrap enter">{{ t(copy.works) }}</h2>
 
     <div class="works__list">
-      <details v-for="p in projects" :key="p.slug" name="works" class="work" @toggle="onToggle($event, p)">
-        <summary class="work__head wrap">
+      <details v-for="p in projects" :key="p.slug" class="work ruled" @toggle="onToggle($event, p)">
+        <summary class="work__head wrap enter-each">
           <h3 class="display work__name">{{ p.name }}</h3>
           <p class="work__tagline">{{ t(p.tagline) }}</p>
           <p class="work__meta caption">{{ t(p.status) }}, {{ p.year }}</p>
-          <span class="work__plus" aria-hidden="true" />
+          <span class="work__plus" aria-hidden="true"><span class="plus" /></span>
         </summary>
 
-        <div class="work__body wrap">
-          <div class="work__story">
-            <h4>{{ t(ui.problem) }}</h4>
-            <p>{{ t(p.problem) }}</p>
-            <h4>{{ t(ui.solution) }}</h4>
-            <p>{{ t(p.solution) }}</p>
-            <p v-if="p.metric" class="work__metric">
-              <b class="display">{{ p.metric.value }}</b>
-              <span>{{ t(p.metric.label) }}</span>
-            </p>
-          </div>
-          <div class="work__facts">
-            <h4>{{ t(ui.highlights) }}</h4>
-            <ul class="done">
-              <li v-for="h in tl(p.highlights)" :key="h">{{ h }}</li>
-            </ul>
-            <template v-if="p.results">
-              <h4>{{ t(ui.results) }}</h4>
+        <div class="fold">
+          <div class="work__body wrap">
+            <div class="work__story rise">
+              <h4>{{ t(ui.problem) }}</h4>
+              <p>{{ t(p.problem) }}</p>
+              <h4>{{ t(ui.solution) }}</h4>
+              <p>{{ t(p.solution) }}</p>
+              <p v-if="p.metric" class="work__metric">
+                <b class="display"><span>{{ p.metric.value }}</span></b>
+                <span>{{ t(p.metric.label) }}</span>
+              </p>
+            </div>
+            <div class="work__facts rise">
+              <h4>{{ t(ui.highlights) }}</h4>
               <ul class="done">
-                <li v-for="r in tl(p.results)" :key="r">{{ r }}</li>
+                <li v-for="h in tl(p.highlights)" :key="h">{{ h }}</li>
               </ul>
-            </template>
-            <h4>{{ t(ui.stack) }}</h4>
-            <p>{{ p.stack.join(", ") }}</p>
-            <p v-if="p.liveUrl || p.githubUrl" class="work__links">
-              <a v-if="p.liveUrl" class="btn" :href="p.liveUrl" target="_blank" rel="noopener noreferrer" data-goal="project_live">{{ t(ui.live) }}</a>
-              <a v-if="p.githubUrl" class="work__code" :href="p.githubUrl" target="_blank" rel="noopener noreferrer">GitHub</a>
-            </p>
+              <template v-if="p.results">
+                <h4>{{ t(ui.results) }}</h4>
+                <ul class="done">
+                  <li v-for="r in tl(p.results)" :key="r">{{ r }}</li>
+                </ul>
+              </template>
+              <h4>{{ t(ui.stack) }}</h4>
+              <p>{{ p.stack.join(", ") }}</p>
+              <p v-if="p.liveUrl || p.githubUrl" class="work__links">
+                <a v-if="p.liveUrl" class="btn" :href="p.liveUrl" target="_blank" rel="noopener noreferrer" data-goal="project_live">{{ t(ui.live) }}</a>
+                <a v-if="p.githubUrl" class="work__code" :href="p.githubUrl" target="_blank" rel="noopener noreferrer">GitHub</a>
+              </p>
+            </div>
           </div>
         </div>
       </details>
@@ -65,8 +67,9 @@ function onToggle(event: Event, project: Project) {
   margin-top: clamp(32px, 4vw, 64px);
   border-bottom: 2px solid var(--carbon);
 }
-.work {
-  border-top: 2px solid var(--carbon);
+/* The line stays on top of the cobalt that floods the row. */
+.work::before {
+  z-index: 1;
 }
 .work__head {
   position: relative;
@@ -74,8 +77,10 @@ function onToggle(event: Event, project: Project) {
   gap: 8px 24px;
   padding-block: 20px 22px;
   padding-right: calc(var(--gutter) + 48px);
+  background: linear-gradient(var(--klein) 0 0) 0 100% / 100% 0 no-repeat;
   cursor: pointer;
   list-style: none;
+  transition: background-size 280ms var(--ease), color 160ms var(--ease);
 }
 .work__head::-webkit-details-marker {
   display: none;
@@ -83,43 +88,48 @@ function onToggle(event: Event, project: Project) {
 .work__name {
   font-size: clamp(38px, 6.4vw, 116px);
   overflow-wrap: anywhere;
+  transition: transform 280ms var(--ease), color 160ms var(--ease);
+}
+.work[open] .work__name {
+  color: var(--klein);
 }
 .work__tagline {
   max-width: 62ch;
 }
 .work__meta {
   color: var(--muted);
+  transition: color 160ms var(--ease);
 }
-/* A plus that turns into a cross on the same tilt as the stickers. */
 .work__plus {
   position: absolute;
   right: var(--gutter);
   top: 28px;
+}
+.work__plus .plus {
+  --stroke: 4px;
+  display: block;
   width: 28px;
   height: 28px;
-  background:
-    linear-gradient(currentColor 0 0) center / 100% 4px no-repeat,
-    linear-gradient(currentColor 0 0) center / 4px 100% no-repeat;
-  transition: transform 180ms var(--ease);
-}
-.work[open] .work__plus {
-  transform: rotate(135deg);
 }
 .work__head:focus-visible {
   outline-offset: -5px;
 }
-.work__head:active .work__name {
-  transform: translateX(6px);
-}
 @media (hover: hover) {
   .work__head:hover {
-    --focus: var(--chalk);
-    background: var(--klein);
-    color: var(--chalk);
+    --focus: var(--gesso);
+    background-size: 100% 100%;
+    color: var(--gesso);
   }
-  .work__head:hover .work__meta {
-    color: var(--chalk);
+  .work__head:hover :is(.work__name, .work__meta) {
+    color: var(--gesso);
   }
+  .work__head:hover .work__name {
+    transform: translateX(16px);
+  }
+}
+.work__head:active .work__name {
+  transform: translateX(6px);
+  transition-duration: 60ms;
 }
 .work__body {
   display: grid;
@@ -152,7 +162,23 @@ function onToggle(event: Event, project: Project) {
   font-size: clamp(64px, 8vw, 128px);
   font-variant-numeric: tabular-nums;
 }
-.work__metric span {
+/* The figure rolls up like the name on the first screen. */
+.work__metric b,
+.work__metric b > span {
+  display: inline-block;
+}
+.work__metric b {
+  margin: -0.1em -0.06em;
+  padding: 0.1em 0.06em;
+  overflow: clip;
+}
+.work__metric b > span {
+  transform-origin: 0 100%;
+}
+.work[open] .work__metric b > span {
+  animation: roll-up 900ms 120ms var(--ease) both;
+}
+.work__metric > span {
   max-width: 24ch;
 }
 .work__links {

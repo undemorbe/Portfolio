@@ -18,7 +18,7 @@ const name = computed(() => (lang.value === "ru" ? site.nameRu : site.name));
 <template>
   <header class="front">
     <div class="front__bar wrap">
-      <StyleLinks current="shelf" link-class="link" />
+      <StyleLinks current="shelf" without="metro" link-class="link" />
       <nav class="front__nav" :aria-label="t(ui.navigation)">
         <a v-for="l in links" :key="l.href" :href="l.href" class="link">{{ t(l.label) }}</a>
       </nav>

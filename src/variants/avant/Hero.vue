@@ -73,6 +73,22 @@ const words = computed(() => (lang.value === "ru" ? site.nameRu : site.name).spl
   font-weight: 700;
   line-height: 1.1;
   transform: rotate(var(--tilt));
+  animation: slap 300ms 950ms var(--ease) both;
+}
+@keyframes slap {
+  from {
+    opacity: 0;
+    scale: 1.7;
+    rotate: -16deg;
+  }
+}
+/* The name comes first, the rest follows it. */
+.hero__lead,
+.hero__actions {
+  animation: rise 800ms 450ms var(--ease) both;
+}
+.hero__actions {
+  animation-delay: 560ms;
 }
 .hero__lead {
   max-width: 34ch;

@@ -18,7 +18,7 @@ vec2 body(int i, vec3 p) {
 }
 void surface(int id, vec3 p, vec3 n) {
   gCoat = 0.6;
-  if (id == 1) { gAlbedo = vec3(0.86, 0.86, 0.85); gRough = 0.4; }
+  if (id == 1) { gAlbedo = vec3(0.86, 0.82, 0.73); gRough = 0.4; }
   else if (id == 3) { gAlbedo = vec3(0.012, 0.022, 0.93); gRough = 0.2; }
   else if (id == 5) { gAlbedo = vec3(0.92, 0.045, 0.008); gRough = 0.14; }
   else if (id == 6) { gAlbedo = vec3(0.005, 0.15, 0.075); gRough = 0.25; }
@@ -26,6 +26,6 @@ void surface(int id, vec3 p, vec3 n) {
   else {
     p.xz = rot(uP[6]) * p.xz;
     bool screen = n.y > 0.7 && box2(p.xz, vec2(1.8, 0.7)) < 0.18;
-    gAlbedo = screen ? vec3(0.02) : vec3(0.86, 0.86, 0.85); gRough = screen ? 0.12 : 0.3;
+    gAlbedo = screen ? vec3(0.02) : vec3(0.86, 0.82, 0.73); gRough = screen ? 0.12 : 0.3;
   }
 }

@@ -10,7 +10,7 @@ const orbit = (target, dist, az, el) => [
   target[2] + dist * Math.cos(az) * Math.cos(el),
 ];
 
-export const SKY = [176, 208, 226];
+export const GESSO = [238, 231, 215];
 export const KLEIN = [31, 43, 255];
 export const CARBON = [12, 12, 13];
 export const PISTACHIO = [196, 216, 180];
@@ -115,7 +115,7 @@ export const scenes = {
   cascade: {
     glsl: "cascade",
     size: [1920, 1080],
-    page: SKY,
+    page: GESSO,
     frames: 150,
     loop: true,
     shutter: 0.5,

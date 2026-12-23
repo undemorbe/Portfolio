@@ -6,11 +6,11 @@ import { copy } from "./copy";
 
 <template>
   <section id="career" class="career wrap">
-    <h2 class="display h2">{{ t(copy.career) }}</h2>
-    <p class="career__lead">{{ t(copy.careerLead) }}</p>
+    <h2 class="display h2 enter">{{ t(copy.career) }}</h2>
+    <p class="career__lead enter">{{ t(copy.careerLead) }}</p>
 
     <ol class="career__list">
-      <li v-for="(job, i) in experience" :key="job.company" class="job">
+      <li v-for="(job, i) in experience" :key="job.company" class="job ruled enter-each">
         <p class="job__period">
           {{ t(job.period) }}
           <span v-if="t(job.duration)" class="caption">{{ t(job.duration) }}</span>
@@ -26,10 +26,12 @@ import { copy } from "./copy";
         <div class="job__what">
           <p>{{ t(job.summary) }}</p>
           <details :open="i < 2">
-            <summary>{{ t(ui.highlights) }}</summary>
-            <ul class="done">
-              <li v-for="point in tl(job.points)" :key="point">{{ point }}</li>
-            </ul>
+            <summary><span class="plus" aria-hidden="true" />{{ t(ui.highlights) }}</summary>
+            <div class="fold">
+              <ul class="done">
+                <li v-for="point in tl(job.points)" :key="point">{{ point }}</li>
+              </ul>
+            </div>
           </details>
         </div>
       </li>
@@ -53,8 +55,7 @@ import { copy } from "./copy";
 .job {
   display: grid;
   gap: 16px clamp(24px, 4vw, 72px);
-  padding-block: 28px 36px;
-  border-top: 2px solid var(--carbon);
+  padding-block: 30px 36px;
 }
 .job__period {
   font-weight: 600;
@@ -88,21 +89,16 @@ import { copy } from "./copy";
 .job summary::-webkit-details-marker {
   display: none;
 }
-.job summary::before {
-  content: "";
-  width: 14px;
-  height: 14px;
-  background:
-    linear-gradient(currentColor 0 0) center / 100% 2px no-repeat,
-    linear-gradient(currentColor 0 0) center / 2px 100% no-repeat;
-  transition: transform 160ms var(--ease);
+.job summary {
+  transition: color 160ms var(--ease);
 }
-.job details[open] summary::before {
-  transform: rotate(135deg);
+@media (hover: hover) {
+  .job summary:hover {
+    color: var(--klein);
+  }
 }
-.job summary:hover {
-  text-decoration: underline;
-  text-underline-offset: 0.3em;
+.job summary:active .plus {
+  scale: 0.7;
 }
 .job .done {
   max-width: 60ch;

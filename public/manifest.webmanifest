@@ -5,8 +5,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#b0d0e2",
-  "theme_color": "#b0d0e2",
+  "background_color": "#eee7d7",
+  "theme_color": "#eee7d7",
   "lang": "ru",
   "categories": ["portfolio", "technology", "developer"],
   "icons": [

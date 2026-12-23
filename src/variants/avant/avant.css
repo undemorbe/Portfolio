@@ -1,16 +1,16 @@
 /*
-  Avant-garde version, the main page. Five rules keep it together:
-  flat colour fields and nothing drawn on top of them; one tilt, 12 degrees; red only where it matters;
-  the 3D stands on the page itself; a huge flared headline next to calm text of the same family.
+  Avant-garde version, the main page. Six rules keep it together:
+  flat colour fields and 2px carbon lines; one tilt, 12 degrees; red only where it matters;
+  the 3D stands on the page itself; a huge flared headline next to calm text of the same family;
+  whatever opens or arrives comes up from below and straightens out of a tilt.
 */
 :root {
-  --sky: #b0d0e2;
-  --chalk: #fff;
+  --gesso: #eee7d7;
   --carbon: #0c0c0d;
   --klein: #1f2bff;
   --vermilion: #ff3b12;
-  --muted: #33454f;
-  --muted-on-dark: #9fb4bf;
+  --muted: #5b574f;
+  --muted-on-dark: #b9b3a5;
   --tilt: -12deg;
   --gutter: clamp(16px, 3.2vw, 56px);
   --masthead: 64px;
@@ -24,18 +24,39 @@
 *::after {
   box-sizing: border-box;
 }
+/* Both, so that the body clips for itself: a tilted element at the edge must not widen the page. */
+html,
+body {
+  overflow-x: clip;
+}
 html {
-  background: var(--sky);
+  background: var(--gesso);
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: var(--masthead);
 }
+/* The masthead has no field of its own: a section stops at the very top, or a strip of the previous one would look like a bar. */
+:is(section, footer)[id] {
+  scroll-margin-top: calc(-1 * var(--masthead));
+}
 body {
   margin: 0;
-  overflow-x: clip;
-  background: var(--sky);
+  background: var(--gesso);
   color: var(--carbon);
   font: 400 18px/1.5 "Commissioner Variable", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+}
+/* Paper grain. Skipped on phones: a blended layer over a film costs battery there. */
+@media (min-width: 760px) {
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    opacity: 0.2;
+    mix-blend-mode: multiply;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.1 -.35'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
 }
 
 h1,
@@ -61,6 +82,12 @@ a {
   color: inherit;
   text-underline-offset: 0.18em;
   text-decoration-thickness: 2px;
+  transition: text-underline-offset 180ms var(--ease), color 180ms var(--ease);
+}
+@media (hover: hover) {
+  a:hover {
+    text-underline-offset: 0.36em;
+  }
 }
 button {
   font: inherit;
@@ -97,50 +124,83 @@ button {
   font-size: 16px;
 }
 .on-carbon {
-  --focus: var(--chalk);
+  --focus: var(--gesso);
   background: var(--carbon);
-  color: var(--chalk);
+  color: var(--gesso);
 }
 .on-klein {
-  --focus: var(--chalk);
+  --focus: var(--gesso);
   background: var(--klein);
-  color: var(--chalk);
+  color: var(--gesso);
 }
 .on-carbon ::selection,
 .on-klein ::selection {
-  background: var(--chalk);
+  background: var(--gesso);
   color: var(--carbon);
 }
 
+/* A printed block: it lifts off its shadow under the cursor and is pushed into the page by a press. */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 56px;
-  padding: 0 28px;
-  background: var(--carbon);
-  color: var(--chalk);
+  padding: 0 24px;
+  border: 2px solid var(--carbon);
+  background: var(--gesso);
+  color: var(--carbon);
+  box-shadow: 4px 4px 0 var(--depth, var(--carbon));
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
-  transition: background-color 140ms var(--ease), color 140ms var(--ease), transform 140ms var(--ease);
+  transition: transform 180ms var(--ease), box-shadow 180ms var(--ease);
+}
+.on-carbon .btn {
+  --depth: var(--gesso);
 }
 .btn--main {
   background: var(--vermilion);
-  color: var(--carbon);
 }
 @media (hover: hover) {
   .btn:hover {
-    background: var(--klein);
-    color: var(--chalk);
+    transform: translate(-2px, -2px) rotate(-2deg);
+    box-shadow: 7px 7px 0 var(--depth, var(--carbon));
   }
 }
 .btn:active {
-  transform: scale(0.97);
+  transform: translate(4px, 4px);
+  box-shadow: 0 0 0 var(--depth, var(--carbon));
   transition-duration: 60ms;
 }
 
-/* What was done: a little board on the same tilt as the ones in the cascade. */
+/* A plus that turns into a cross on the same tilt as everything else. */
+.plus {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background:
+    linear-gradient(currentColor 0 0) center / 100% var(--stroke, 2px) no-repeat,
+    linear-gradient(currentColor 0 0) center / var(--stroke, 2px) 100% no-repeat;
+  transition: transform 420ms var(--ease);
+}
+[open] > summary .plus {
+  transform: rotate(135deg);
+}
+
+/* The line above a row. Drawn from the left as the row comes up, see the end of the file. */
+.ruled {
+  position: relative;
+}
+.ruled::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: currentColor;
+  transform-origin: 0 50%;
+}
+
+/* What was done: a filled square on the same tilt as everything else. */
 .done li {
   position: relative;
   padding-left: 30px;
@@ -151,13 +211,20 @@ button {
 .done li::before {
   content: "";
   position: absolute;
-  left: 0;
-  top: 0.6em;
-  width: 17px;
-  height: 6px;
+  left: 2px;
+  top: 0.45em;
+  width: 13px;
+  height: 13px;
   background: currentColor;
   transform: rotate(var(--tilt));
 }
+
+/* The place in the queue when the list opens. */
+.done li:nth-child(2) { --i: 1; }
+.done li:nth-child(3) { --i: 2; }
+.done li:nth-child(4) { --i: 3; }
+.done li:nth-child(5) { --i: 4; }
+.done li:nth-child(n + 6) { --i: 5; }
 
 .film__toggle {
   position: absolute;
@@ -170,6 +237,16 @@ button {
   border: 2px solid currentColor;
   background: transparent;
   cursor: pointer;
+  transition: transform 180ms var(--ease);
+}
+@media (hover: hover) {
+  .film__toggle:hover {
+    transform: rotate(var(--tilt));
+  }
+}
+.film__toggle:active {
+  transform: scale(0.92);
+  transition-duration: 60ms;
 }
 
 .skip {
@@ -182,6 +259,86 @@ button {
   top: 8px;
 }
 
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 0.6em;
+    rotate: 2deg;
+  }
+}
+@keyframes stamp {
+  from {
+    scale: 0;
+    rotate: 100deg;
+  }
+}
+@keyframes draw {
+  from {
+    scale: 0 1;
+  }
+}
+@keyframes straighten {
+  from {
+    opacity: 0;
+    translate: 0 64px;
+    rotate: var(--tilt);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /*
+    Opening: a grid row grows from 0 to the height of its only child, .fold.
+    The content stays rendered until the row is closed again.
+  */
+  details::details-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 420ms var(--ease), content-visibility 420ms allow-discrete;
+  }
+  details[open]::details-content {
+    grid-template-rows: 1fr;
+  }
+  .fold {
+    min-height: 0;
+    overflow-y: clip;
+  }
+  [open] > .fold .rise {
+    animation: rise 520ms var(--ease) both;
+  }
+  [open] > .fold .rise + .rise {
+    animation-delay: 70ms;
+  }
+  [open] > .fold .done li {
+    --delay: calc(80ms + var(--i, 0) * 45ms);
+    animation: rise 420ms var(--ease) var(--delay) both;
+  }
+  [open] > .fold .done li::before {
+    animation: stamp 420ms var(--ease) calc(var(--delay) + 60ms) both;
+  }
+
+  /*
+    Arriving with the scroll. No script, and where the browser cannot do it everything simply stands there.
+    The ranges are lengths: a share of the element would shift when a row opens and grows.
+  */
+  @supports (animation-timeline: view()) {
+    .enter,
+    .enter-each > *,
+    .ruled::before,
+    .straighten {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 24vh;
+    }
+    .ruled::before {
+      animation-name: draw;
+      animation-range: entry 0px entry 40vh;
+    }
+    .straighten {
+      animation-name: straighten;
+      animation-range: entry 0px entry 45vh;
+    }
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

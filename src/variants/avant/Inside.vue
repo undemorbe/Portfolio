@@ -26,8 +26,9 @@ const project = projects.find((p) => p.slug === "tg-mini-app")!;
 </template>
 
 <style>
+/* The ribbon hangs over the top edge. */
 .inside {
-  margin-top: var(--section);
+  padding-top: clamp(48px, 5vw, 80px);
 }
 .inside .scrub {
   height: 440vh;
@@ -47,6 +48,8 @@ const project = projects.find((p) => p.slug === "tg-mini-app")!;
   width: auto;
   height: 100%;
   aspect-ratio: 1;
+  /* The parts are lowered from above the frame: they come out of the dark, not from behind a cut. */
+  mask-image: linear-gradient(transparent, #000 14%);
 }
 .inside__text {
   display: flex;
@@ -61,6 +64,7 @@ const project = projects.find((p) => p.slug === "tg-mini-app")!;
   margin-top: 16px;
 }
 .inside__parts h3 {
+  position: relative;
   font-size: clamp(22px, 2vw, 32px);
   font-weight: 700;
   line-height: 1.2;
@@ -86,6 +90,9 @@ const project = projects.find((p) => p.slug === "tg-mini-app")!;
   .inside .scrub:not(.is-still) .inside__parts li:not(.is-on) {
     position: absolute;
     visibility: hidden;
+  }
+  .inside .scrub:not(.is-still) .inside__parts .is-on {
+    animation: rise 360ms var(--ease);
   }
 }
 @media (min-width: 900px) {
@@ -113,12 +120,48 @@ const project = projects.find((p) => p.slug === "tg-mini-app")!;
   .inside__parts li:not(.is-on) h3 {
     color: var(--muted-on-dark);
   }
+  /* The caption unfolds under its name, and a square is stamped in front of it. */
+  .inside .scrub:not(.is-still) .inside__parts li {
+    display: grid;
+    grid-template-rows: auto 0fr;
+    transition: grid-template-rows 420ms var(--ease);
+  }
+  .inside .scrub:not(.is-still) .inside__parts .is-on {
+    grid-template-rows: auto 1fr;
+  }
+  .inside .scrub:not(.is-still) .inside__parts h3 {
+    transition: color 180ms var(--ease), transform 420ms var(--ease);
+  }
+  .inside .scrub:not(.is-still) .inside__parts h3::before {
+    content: "";
+    position: absolute;
+    left: -28px;
+    top: calc(0.6em - 7px);
+    width: 14px;
+    height: 14px;
+    background: currentColor;
+    transform: rotate(100deg) scale(0);
+    transition: transform 420ms var(--ease);
+  }
+  .inside .scrub:not(.is-still) .inside__parts .is-on h3 {
+    transform: translateX(28px);
+  }
+  .inside .scrub:not(.is-still) .inside__parts .is-on h3::before {
+    transform: rotate(var(--tilt));
+  }
   /* The room for the caption is always there, so the list does not jump. */
   .inside .scrub:not(.is-still) .inside__parts {
     min-height: calc(6 * (1.2em + 24px) + 7.5em);
   }
+  .inside .scrub:not(.is-still) .inside__parts p {
+    min-height: 0;
+    overflow-y: clip;
+    transition: margin 420ms var(--ease), opacity 260ms var(--ease), visibility 260ms;
+  }
   .inside .scrub:not(.is-still) .inside__parts li:not(.is-on) p {
-    display: none;
+    margin-top: 0;
+    opacity: 0;
+    visibility: hidden;
   }
   .inside__live {
     margin-top: 16px;

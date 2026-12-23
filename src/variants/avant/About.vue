@@ -18,7 +18,7 @@ const facts = [
     <Film class="about__film" name="mobile" :alt="copy.mobileAlt" :size="[1200, 900]" />
 
     <div class="about__intro wrap">
-      <h2 class="display h2">{{ t(copy.about) }}</h2>
+      <h2 class="display h2 enter">{{ t(copy.about) }}</h2>
       <div class="about__text">
         <p>{{ t(ui.aboutP1) }}</p>
         <p>{{ t(ui.aboutP2) }}</p>
@@ -27,8 +27,8 @@ const facts = [
     </div>
 
     <div class="about__card wrap">
-      <img class="about__photo" :src="asset(site.avatar)" :alt="t(copy.portraitAlt)" width="640" height="800" loading="lazy" />
-      <dl class="about__facts">
+      <img class="about__photo straighten" :src="asset(site.avatar)" :alt="t(copy.portraitAlt)" width="640" height="800" loading="lazy" />
+      <dl class="about__facts enter-each">
         <div v-for="f in facts" :key="f.term.en">
           <dt>{{ t(f.term) }}</dt>
           <dd>{{ t(f.value) }}</dd>
@@ -37,9 +37,9 @@ const facts = [
     </div>
 
     <div class="about__skills wrap">
-      <h3 class="display h3">{{ t(copy.skills) }}</h3>
+      <h3 class="display h3 enter">{{ t(copy.skills) }}</h3>
       <dl>
-        <div v-for="line in lines" :key="line.id">
+        <div v-for="line in lines" :key="line.id" class="ruled enter-each">
           <dt class="display">{{ t(line.name) }}</dt>
           <dd>{{ line.skills.join(", ") }}</dd>
         </div>
@@ -47,8 +47,8 @@ const facts = [
     </div>
 
     <div class="about__team wrap">
-      <h3 class="display h3">{{ t(copy.team) }}</h3>
-      <ul class="done">
+      <h3 class="display h3 enter">{{ t(copy.team) }}</h3>
+      <ul class="done enter-each">
         <li v-for="a in advantages" :key="a.title.en">
           <b>{{ t(a.title) }}</b>
           <span>{{ t(a.description) }}</span>
@@ -85,10 +85,12 @@ const facts = [
 }
 .about__photo {
   display: block;
-  width: min(100%, 440px);
+  width: min(100% - 10px, 440px);
   height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
+  border: 2px solid var(--carbon);
+  box-shadow: 10px 10px 0 var(--carbon);
 }
 .about__facts dt,
 .about__team b {
@@ -113,8 +115,7 @@ const facts = [
 .about__skills dl > div {
   display: grid;
   gap: 8px clamp(24px, 4vw, 72px);
-  padding-block: 20px 24px;
-  border-top: 2px solid;
+  padding-block: 22px 24px;
 }
 .about__skills dt {
   font-size: clamp(32px, 4.4vw, 76px);
@@ -131,7 +132,7 @@ const facts = [
   margin-top: 0;
 }
 .about__team li::before {
-  top: 0.75em;
+  top: 0.6em;
 }
 .about__team b {
   display: block;
