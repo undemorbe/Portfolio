@@ -456,7 +456,7 @@ section + section,
   break-after: avoid;
 }
 .stations {
-  break-before: page;
+  margin-top: 5mm;
 }
 .grid {
   display: grid;
