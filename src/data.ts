@@ -141,6 +141,8 @@ export type Project = {
   stack: string[];
   githubUrl?: string;
   liveUrl?: string;
+  /** What the live link is called when it is not a site, e.g. a store page. */
+  liveLabel?: L;
   note?: L;
   /** One measured result shown on the card face. */
   metric?: { value: string; label: L };
@@ -267,40 +269,42 @@ const allProjects: Project[] = [
       en: "A Russian-language AI chat without a VPN: a landing page made of 14,000 particles, a streaming chat, plans with checkout and a separate admin.",
     },
     year: "2026",
-    status: { ru: "В разработке · демо онлайн", en: "In progress · live demo" },
+    status: { ru: "В проде · приносит прибыль", en: "Live · profitable" },
     lines: ["m2", "m4"],
     problem: {
-      ru: "AI-сервису нужен лендинг, который не похож на десятки одинаковых, и сразу рабочий клиент: чат, тарифы, оплата. Чат должен быть готов к бэкенду, который подключат позже.",
-      en: "An AI service needs a landing page unlike dozens of identical ones, plus a working client right away: chat, plans, payment. The chat has to be ready for a backend that gets plugged in later.",
+      ru: "AI-сервису нужен лендинг, который не похож на десятки одинаковых, и рабочий продукт за ним: аккаунты, чат, лимиты и оплата.",
+      en: "An AI service needs a landing page unlike dozens of identical ones, and a working product behind it: accounts, chat, limits and payments.",
     },
     solution: {
-      ru: "Из 7 направлений выбрали «Слова из частиц»: 14 000 частиц собираются в слова, курсор их раздвигает, а своё слово можно сразу отправить в чат. Остальные шесть остались в архиве с переключателем. Плюс чат со стримингом, тарифы с фото и изображениями, оплата картой, СБП и SberPay.",
-      en: "Out of 7 directions we picked \"Words from particles\": 14,000 particles gather into words, the cursor pushes them apart, and your own word goes straight to the chat. The other six stay in an archive with a switcher. Plus a streaming chat, plans with photos and images, and checkout by card, SBP and SberPay.",
+      ru: "Из 7 направлений выбрали «Слова из частиц»: 14 000 частиц собираются в слова, курсор их раздвигает, а своё слово можно сразу отправить в чат. Остальные шесть остались в архиве с переключателем. За лендингом - работающий сервис: чат со стримингом, фото и документы, генерация изображений и файлов, поиск в сети и платный доступ.",
+      en: "Out of 7 directions we picked \"Words from particles\": 14,000 particles gather into words, the cursor pushes them apart, and your own word goes straight to the chat. The other six stay in an archive with a switcher. Behind the landing is a running service: a streaming chat, photos and documents, image and file generation, web search and paid access.",
     },
     architecture: {
-      ru: "Сервисы описаны контрактами AuthService / ChatService / BillingService: сейчас работают моки в браузере, REST-реализация включается переменной окружения - интерфейс при этом не меняется. Админка - отдельная сборка со своим API на Fastify и SQLite.",
-      en: "Services are defined as AuthService / ChatService / BillingService contracts: browser mocks run today, and the REST implementation switches on with an env variable - the UI doesn't change. The admin is a separate build with its own API on Fastify and SQLite.",
+      ru: "Свой VPS: nginx отдаёт сайт, API на Fastify и SQLite считает лимиты и подтверждает оплату только на сервере. Клиент знает лишь контракты AuthService / ChatService / BillingService, поэтому демо на моках собирается из того же кода. Админка - отдельная сборка со своим API.",
+      en: "Its own VPS: nginx serves the site, and an API on Fastify and SQLite counts limits and confirms payments on the server only. The client knows just the AuthService / ChatService / BillingService contracts, so the mock demo is built from the same code. The admin is a separate build with its own API.",
     },
     highlights: {
       ru: [
         "Лендинг на three.js: 14 000 частиц складываются в слова, three.js в отдельном чанке",
         "Архив из 6 направлений: сфера на шейдере, живой чат, 3D-клавиатура и другие",
-        "Чат со стримингом ответа и фото, оформление оплаты и поллинг статуса платежа",
+        "Чат: ответ потоком, фото и PDF, генерация изображений и файлов, поиск в сети",
+        "Аккаунты с подтверждением почты, оплата через FreeKassa",
         "Админка с двухфакторным входом, журналом действий и отчётами",
-        "TypeScript, Pinia, Vue Router, Vitest, ESLint, CI и деплой на GitHub Pages",
+        "Деплой на свой VPS: nginx и systemd; тесты на Vitest, ESLint и CI",
       ],
       en: [
         "A three.js landing: 14,000 particles form words, three.js sits in its own chunk",
         "An archive of 6 directions: a shader sphere, a live chat, a 3D keyboard and more",
-        "A streaming chat with photos, checkout and payment status polling",
+        "Chat: streamed answers, photos and PDFs, image and file generation, web search",
+        "Accounts with email confirmation, payments through FreeKassa",
         "An admin with two-factor sign-in, an action log and reports",
-        "TypeScript, Pinia, Vue Router, Vitest, ESLint, CI and GitHub Pages deploy",
+        "Deploy to my own VPS: nginx and systemd; Vitest tests, ESLint and CI",
       ],
     },
     metric: { value: "7", label: { ru: "вариантов лендинга - от шейдера до 14 000 частиц", en: "landing variants - from a shader to 14,000 particles" } },
-    stack: ["Vue 3", "TypeScript", "Vite", "Pinia", "Three.js", "Fastify", "SQLite", "Vitest", "GitHub Actions"],
+    stack: ["Vue 3", "TypeScript", "Vite", "Pinia", "Three.js", "Fastify", "SQLite", "nginx", "Vitest", "GitHub Actions"],
     githubUrl: "https://github.com/undemorbe/ruAI",
-    liveUrl: "https://undemorbe.github.io/ruAI/",
+    liveUrl: "https://ru-chatgpt.com",
   },
   {
     slug: "frontend-roadmap",
@@ -310,7 +314,7 @@ const allProjects: Project[] = [
       en: "A frontend textbook drawn as a metro map: HTML, CSS, JavaScript, tooling and Vue. 51 lessons with live examples and 165 tasks checked right in the browser.",
     },
     year: "2026",
-    status: { ru: "Учебный сайт · в проде", en: "Learning site · live" },
+    status: { ru: "Учебный сайт · опубликован", en: "Learning site · published" },
     lines: ["m2", "m4"],
     problem: {
       ru: "Новичку во фронтенде трудно понять, что учить и в каком порядке, а теория без практики не держится.",
@@ -563,7 +567,7 @@ const allProjects: Project[] = [
       en: "A guide to the historical places around you: open data from historians and local enthusiasts on one map, finding places on foot and walk stats. No server of its own.",
     },
     year: "2026",
-    status: { ru: "ЦСиГН · v1.0 без бэкенда", en: "CSiGN · v1.0, no backend" },
+    status: { ru: "ЦСиГН · в Google Play", en: "CSiGN · on Google Play" },
     lines: ["m1", "m5"],
     problem: {
       ru: "Сведения о памятных местах уже собраны, но разбросаны по PastVu, Википедии, OSM и другим базам. А свой сервер с контентом - это расходы, поддержка и точка отказа.",
@@ -584,7 +588,7 @@ const allProjects: Project[] = [
         "Поиск места: компас, оценка шагов и времени по реальной скорости, засчитывание по геозоне",
         "Локальная статистика: шагомер, серии, разведанная площадь, 16 достижений, экспорт в JSON",
         "QR своего формата и распознавание ссылок Википедии, Wikidata, OSM и PastVu",
-        "Около 340 тестов, CI и подписанный релиз 1.0 на GitHub Actions",
+        "Около 340 тестов, CI и подписанные релизы на GitHub Actions, публикация в Google Play",
       ],
       en: [
         "No backend: PastVu, Wikipedia, Wikidata, OpenStreetMap, OpenHistoricalMap and Wiki Loves Monuments instead of a server",
@@ -592,7 +596,7 @@ const allProjects: Project[] = [
         "Finding a place: compass, step and time estimates from real walking speed, geofence check-in",
         "On-device stats: pedometer, streaks, explored area, 16 achievements, JSON export",
         "Its own QR format plus recognition of Wikipedia, Wikidata, OSM and PastVu links",
-        "About 340 tests, CI and a signed 1.0 release on GitHub Actions",
+        "About 340 tests, CI and signed releases on GitHub Actions, published on Google Play",
       ],
     },
     results: {
@@ -602,6 +606,8 @@ const allProjects: Project[] = [
     metric: { value: "6", label: { ru: "открытых баз данных вместо своего сервера", en: "open databases instead of a server" } },
     stack: ["Flutter", "MobX", "GetIt", "GoRouter", "flutter_map", "sembast", "Dio", "GitHub Actions"],
     githubUrl: "https://github.com/undemorbe/Q-Story",
+    liveUrl: "https://play.google.com/store/apps/details?id=io.github.undemorbe.qstory",
+    liveLabel: { ru: "Открыть в Google Play", en: "Open on Google Play" },
   },
   {
     slug: "hornet",
@@ -809,14 +815,14 @@ export const experience: ExperienceItem[] = [
       ru: [
         "dirigible.community: перенёс сайт НКО с Craftum на свой генератор на Python, дизайн-система, валидатор сборки, редиректы",
         "annasilni.com (Tilda): аудит, адаптив 9 страниц на 8 ширинах без единой проблемы, английская версия из 8 страниц",
-        "ruAI: лендинг из 14 000 частиц, чат со стримингом, оплата картой, СБП и SberPay, админка на Fastify и SQLite",
+        "ruAI: AI-чат в проде, приносит прибыль. Лендинг из 14 000 частиц, чат со стримингом, оплата, бэкенд и админка на Fastify и SQLite",
         "Flower Cup, Frontend Metro, концепт Будини: процедурное 3D, учебник со 165 задачами, 3D scroll-video",
         "Деплой на GitHub Pages и VPS за nginx, CI/CD на GitHub Actions",
       ],
       en: [
         "dirigible.community: moved an NGO site off Craftum onto my own Python generator, design system, build validator, redirects",
         "annasilni.com (Tilda): audit, 9 pages made responsive at 8 widths with zero issues, an 8-page English version",
-        "ruAI: a landing page of 14,000 particles, a streaming chat, card, SBP and SberPay checkout, an admin on Fastify and SQLite",
+        "ruAI: an AI chat in production and profitable. A landing page of 14,000 particles, a streaming chat, payments, a backend and an admin on Fastify and SQLite",
         "Flower Cup, Frontend Metro, the Budini concept: procedural 3D, a textbook with 165 tasks, a 3D scroll-video",
         "Deploy to GitHub Pages and a VPS behind nginx, CI/CD on GitHub Actions",
       ],
@@ -831,8 +837,8 @@ export const experience: ExperienceItem[] = [
     period: { ru: "Янв - Май 2026", en: "Jan - May 2026" },
     duration: { ru: "5 мес", en: "5 mo" },
     summary: {
-      ru: "Q-Story: путеводитель по историческим местам. Единственный мобильный разработчик - довёл до версии 1.0 и избавил от собственного сервера.",
-      en: "Q-Story: a guide to historical places. The only mobile developer - took it to v1.0 and got rid of its own server.",
+      ru: "Q-Story: путеводитель по историческим местам. Единственный мобильный разработчик: избавил приложение от собственного сервера, оно опубликовано в Google Play.",
+      en: "Q-Story: a guide to historical places. The only mobile developer: freed the app from its own server, and it is published on Google Play.",
     },
     points: {
       ru: [
@@ -840,14 +846,14 @@ export const experience: ExperienceItem[] = [
         "Перевёл приложение с собственного бэкенда на 6 открытых баз: параллельные запросы, кэш, слияние дублей",
         "Карта, фоновый трекинг маршрута, поиск места с компасом и засчитыванием по геозоне",
         "Холодный старт быстрее примерно на 30%: разделил зависимости и грузил их по мере надобности",
-        "Около 340 тестов, CI и подписанный релиз 1.0 на GitHub Actions",
+        "Около 340 тестов, CI и подписанные релизы на GitHub Actions, публикация в Google Play",
       ],
       en: [
         "Designed the client from scratch: feature-based Clean Architecture, MobX, GetIt, GoRouter",
         "Moved the app off its own backend onto 6 open databases: parallel requests, caching, duplicate merging",
         "A map, background route tracking, finding a place with a compass and geofence check-in",
         "Cold start about 30% faster by splitting dependencies and loading them on demand",
-        "About 340 tests, CI and a signed 1.0 release on GitHub Actions",
+        "About 340 tests, CI and signed releases on GitHub Actions, published on Google Play",
       ],
     },
     tags: ["Clean Architecture", "Open data", "Maps", "Performance"],

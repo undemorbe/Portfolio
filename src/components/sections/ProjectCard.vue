@@ -80,7 +80,7 @@ onMounted(() => {
 
         <div class="mt-auto flex flex-wrap items-center gap-2 pt-6">
           <a v-if="project.liveUrl" :href="project.liveUrl" data-goal="project_live" target="_blank" rel="noopener noreferrer" class="btn btn-primary h-10 px-4 text-sm">
-            {{ t(ui.live) }}<ArrowUpRight class="h-4 w-4" />
+            {{ t(project.liveLabel ?? ui.live) }}<ArrowUpRight class="h-4 w-4" />
           </a>
           <a v-if="project.githubUrl" :href="project.githubUrl" target="_blank" rel="noopener noreferrer" class="btn h-10 border border-border px-4 text-sm hover:border-foreground">
             <Github class="h-4 w-4" />{{ t(ui.code) }}

@@ -48,7 +48,7 @@ function onToggle(event: Event, project: Project) {
               <h4>{{ t(ui.stack) }}</h4>
               <p>{{ p.stack.join(", ") }}</p>
               <p v-if="p.liveUrl || p.githubUrl" class="work__links">
-                <a v-if="p.liveUrl" class="btn" :href="p.liveUrl" target="_blank" rel="noopener noreferrer" data-goal="project_live">{{ t(ui.live) }}</a>
+                <a v-if="p.liveUrl" class="btn" :href="p.liveUrl" target="_blank" rel="noopener noreferrer" data-goal="project_live">{{ t(p.liveLabel ?? ui.live) }}</a>
                 <a v-if="p.githubUrl" class="work__code" :href="p.githubUrl" target="_blank" rel="noopener noreferrer">GitHub</a>
               </p>
             </div>

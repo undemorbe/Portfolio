@@ -14,7 +14,7 @@ defineEmits<{ close: [] }>();
     <div class="pack__front">
       <Film :name="`shelf/${project.slug}`" :alt="{ ru: project.name, en: project.name }" :size="[560, 560]" />
       <p v-if="project.liveUrl || project.githubUrl" class="pack__links">
-        <a v-if="project.liveUrl" class="btn" :href="project.liveUrl" target="_blank" rel="noopener noreferrer" data-goal="project_live">{{ t(ui.live) }}</a>
+        <a v-if="project.liveUrl" class="btn" :href="project.liveUrl" target="_blank" rel="noopener noreferrer" data-goal="project_live">{{ t(project.liveLabel ?? ui.live) }}</a>
         <a v-if="project.githubUrl" class="link link--on" :href="project.githubUrl" target="_blank" rel="noopener noreferrer">GitHub</a>
       </p>
     </div>
