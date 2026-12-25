@@ -41,7 +41,7 @@ export const site = {
   telegramUrl: "https://t.me/undemorbe",
   github: "undemorbe",
   githubUrl: "https://github.com/undemorbe",
-  url: "https://undemorbe.github.io/Portfolio",
+  url: "https://boris-the-dev.milo-studio.org",
   avatar: "/images/boris.jpg",
 } as const;
 

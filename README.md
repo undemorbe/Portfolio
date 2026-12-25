@@ -1,6 +1,6 @@
 # Boris Stankov — Portfolio
 
-**Live:** [https://undemorbe.github.io/Portfolio/](https://undemorbe.github.io/Portfolio/)
+**Live:** [https://boris-the-dev.milo-studio.org/](https://boris-the-dev.milo-studio.org/)
 
 ## Три стиля
 
@@ -9,15 +9,15 @@
 
 | Адрес | Стиль |
 | --- | --- |
-| [`/`](https://undemorbe.github.io/Portfolio/) | Авангард, основная страница: наклон 12°, плакатный шрифт, плоские цвета, 3D-сцены |
-| [`/metro/`](https://undemorbe.github.io/Portfolio/metro/) | Метро: проекты - станции на схеме линий |
-| [`/shelf/`](https://undemorbe.github.io/Portfolio/shelf/) | Полка: проекты стоят как товары в супермаркете |
+| [`/`](https://boris-the-dev.milo-studio.org/) | Авангард, основная страница: наклон 12°, плакатный шрифт, плоские цвета, 3D-сцены |
+| [`/metro/`](https://boris-the-dev.milo-studio.org/metro/) | Метро: проекты - станции на схеме линий |
+| [`/shelf/`](https://boris-the-dev.milo-studio.org/shelf/) | Полка: проекты стоят как товары в супермаркете |
 
 Полный переключатель - в подвале каждой страницы, вверху авангарда и полки он без
 метро. Список стилей лежит в `src/lib/styles.ts`: новый стиль добавляется туда, в
 `vite.config.ts` и в свою папку с `index.html`.
 
-Старые адреса `/avant/` и `/services/` ведут на новые: страницы-переадресации
+Старые адреса `/avant/` и `/services/` ведут на новые: файл `_redirects`
 пишет `scripts/postbuild.mjs`.
 
 ## Стек
@@ -39,14 +39,15 @@
 - SEO: мета-теги, Open Graph, Twitter Cards, JSON-LD (Schema.org Person), `robots.txt`, `sitemap.xml`, `manifest.webmanifest`
 - Статический OG-образ и favicon
 - Яндекс.Метрика: SPA-хиты на каждый переход роутера, цели на контакты, проекты, фильтры метро и переключение темы
-- Деплой на GitHub Pages через GitHub Actions; неизвестный адрес открывает основную страницу через `404.html`
+- Деплой на Cloudflare Workers через GitHub Actions; неизвестный адрес открывает основную страницу через `404.html`
 
 ## Структура
 
 ```
 index.html            # авангард: основная страница, SEO мета + JSON-LD
 metro/, shelf/        # index.html двух других стилей
-vite.config.ts        # base: /Portfolio/ в production
+vite.config.ts        # три страницы сборки
+wrangler.jsonc        # Cloudflare Worker сайта: домен и файлы dist/
 src/
   main.ts             # метро, bootstrap: тема, язык, роутер, аналитика
   router.ts           # Vue Router (/metro/, /metro/services)
@@ -60,12 +61,12 @@ src/
     sections/         # Hero, About, Projects, Experience, Approach, WhyMe, …
   views/              # Home.vue, ServicesView.vue
   variants/           # avant/, shelf/ и общее для них shared/
-public/               # icon.png, og.png, robots, sitemap, manifest, images
+public/               # icon.png, og.png, robots, sitemap, manifest, images, _headers
   films/              # готовые кадры и видео 3D-сцен
-worker/               # Cloudflare Worker: заявки с сайта в Telegram
-scripts/postbuild.mjs # 404.html, переадресации старых адресов, .nojekyll
+worker/               # код воркеров: заявки в Telegram (wrangler.jsonc внутри), видео по частям (site.ts)
+scripts/postbuild.mjs # 404.html, metro/services/, _redirects
 scripts/render/       # трассировщик лучей, сцены, проверка контактов
-.github/workflows/    # деплой на GitHub Pages
+.github/workflows/    # деплой на Cloudflare Workers
 ```
 
 ## Запуск
@@ -151,7 +152,42 @@ GitHub (`github.com/undemorbe`).
 
 ## Деплой
 
+Сайт отдаёт Cloudflare Worker `portfolio-site` (`wrangler.jsonc`) по адресу
+`boris-the-dev.milo-studio.org`. Это файлы из `dist/`; свой код (`worker/site.ts`)
+работает только для `.mp4`: статика Workers не умеет отдавать файл по частям, а
+Safari без этого не играет видео. Корень `milo-studio.org` оставлен сайту студии.
+
 Push в `main` запускает `.github/workflows/deploy.yml`: typecheck → build →
-публикация `dist/` на GitHub Pages. Страница проекта живёт по адресу
-`/Portfolio/`, поэтому имя репозитория — `Portfolio`, а `base` в
-`vite.config.ts` — `/Portfolio/` для production.
+`wrangler deploy` для воркера заявок и для сайта. DNS-запись поддомена и
+сертификат wrangler создаёт сам.
+
+Настройка, один раз:
+
+1. Домен `milo-studio.org` должен быть в том же аккаунте Cloudflare, что и
+   воркеры, со статусом Active. Если он куплен у другого регистратора: Add a
+   domain в Cloudflare, затем у регистратора заменить NS на выданные.
+2. Включить для домена SSL/TLS → Edge Certificates → Always Use HTTPS.
+3. Создать API-токен по шаблону Edit Cloudflare Workers, только для этого
+   аккаунта и домена, и записать его и Account ID в секреты репозитория:
+
+   ```bash
+   gh secret set CLOUDFLARE_API_TOKEN
+   gh secret set CLOUDFLARE_ACCOUNT_ID
+   ```
+
+Проверить сборку локально в рантайме Workers: `npm run build`, затем
+`npx wrangler@4 dev`.
+
+### Старый адрес
+
+На `undemorbe.github.io/Portfolio/` осталась последняя версия, выложенная на
+GitHub Pages, она больше не обновляется. Когда новый адрес проверен (в том числе
+из России без VPN: провайдеры ограничивают трафик к Cloudflare), старый
+переводится на него настройкой Custom domain в Settings → Pages или командой:
+
+```bash
+gh api -X PUT repos/undemorbe/Portfolio/pages -f cname=boris-the-dev.milo-studio.org
+```
+
+После этого `https://undemorbe.github.io` можно убрать из `ALLOWED_ORIGINS` в
+`worker/wrangler.jsonc`.

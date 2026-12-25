@@ -15,10 +15,7 @@ const metroRoutes: Plugin = {
   },
 };
 
-// GitHub Pages project site is served from /Portfolio/.
-// Local dev stays at root; production build uses the subpath.
-export default defineConfig(({ mode }) => ({
-  base: mode === "production" ? "/Portfolio/" : "/",
+export default defineConfig({
   plugins: [vue(), metroRoutes],
   resolve: {
     alias: {
@@ -37,4 +34,4 @@ export default defineConfig(({ mode }) => ({
       },
     },
   },
-}));
+});

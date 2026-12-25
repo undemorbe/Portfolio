@@ -2,25 +2,12 @@ import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-export const SITE = "https://undemorbe.github.io/Portfolio/";
+export const SITE = "https://boris-the-dev.milo-studio.org/";
 
 /** Addresses that were public before avant became the main page, and where they live now. */
 export const MOVED = { avant: "", services: "metro/services/" };
 
-const redirect = (url, path = new URL(url).pathname) => `<!doctype html>
-<html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
-    <title>Борис Станьков</title>
-    <link rel="canonical" href="${url}" />
-    <script>location.replace(${JSON.stringify(path)} + location.search + location.hash);</script>
-    <meta http-equiv="refresh" content="1; url=${path}" />
-  </head>
-  <body><a href="${path}">${url}</a></body>
-</html>
-`;
-
-/** GitHub Pages has no rewrites, so every address has to be a file. */
+/** The build is served as plain files (wrangler.jsonc), so every address has to be a file or a line in _redirects. */
 export function finish(dist) {
   const write = (dir, html) => {
     mkdirSync(join(dist, dir), { recursive: true });
@@ -33,13 +20,12 @@ export function finish(dist) {
   const metro = readFileSync(join(dist, "metro/index.html"), "utf8");
   write("metro/services", metro.replace(`rel="canonical" href="${SITE}"`, `rel="canonical" href="${SITE}metro/services/"`));
 
-  for (const [from, to] of Object.entries(MOVED)) write(from, redirect(SITE + to));
-
-  // Jekyll would skip folders that start with an underscore.
-  writeFileSync(join(dist, ".nojekyll"), "");
+  // Cloudflare matches the address exactly, with and without the trailing slash.
+  const redirects = Object.entries(MOVED).flatMap(([from, to]) => [`/${from}`, `/${from}/`].map((address) => `${address} /${to} 301`));
+  writeFileSync(join(dist, "_redirects"), `${redirects.join("\n")}\n`);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   finish(resolve(process.cwd(), "dist"));
-  console.log("postbuild: 404.html, metro/services, redirects, .nojekyll");
+  console.log("postbuild: 404.html, metro/services, _redirects");
 }

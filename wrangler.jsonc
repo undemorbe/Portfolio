@@ -1,0 +1,13 @@
+{
+  // Cloudflare Worker that serves the site: the files of `npm run build`. Its own code only sends films in parts.
+  // The request form has another worker, see worker/wrangler.jsonc.
+  "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+  "name": "portfolio-site",
+  "main": "worker/site.ts",
+  "compatibility_date": "2026-12-01",
+  // Wrangler creates the DNS record and the certificate; the zone milo-studio.org has to be in the same account.
+  "routes": [{ "pattern": "boris-the-dev.milo-studio.org", "custom_domain": true }],
+  "workers_dev": false,
+  // An unknown address opens dist/404.html, written by scripts/postbuild.mjs.
+  "assets": { "directory": "dist", "binding": "ASSETS", "not_found_handling": "404-page", "run_worker_first": ["/*.mp4"] }
+}

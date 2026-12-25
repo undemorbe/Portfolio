@@ -38,9 +38,10 @@ test("addresses that moved still lead to a page that exists", () => {
   const read = (file) => readFileSync(join(dist, file), "utf8");
   assert.equal(read("404.html"), "main");
   assert.match(read("metro/services/index.html"), new RegExp(`canonical" href="${SITE}metro/services/".*metro`));
+  const redirects = read("_redirects").trim().split("\n");
   for (const [from, to] of Object.entries(MOVED)) {
     assert.ok(existsSync(join(dist, to, "index.html")), `${from} leads to ${to}, which is not built`);
-    assert.ok(read(`${from}/index.html`).includes(`${SITE}${to}`), from);
+    for (const address of [`/${from}`, `/${from}/`]) assert.ok(redirects.includes(`${address} /${to} 301`), address);
   }
   assert.deepEqual(Object.keys(MOVED).sort(), ["avant", "services"]);
 });

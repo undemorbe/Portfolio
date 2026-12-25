@@ -1,4 +1,4 @@
-// Prefix a public asset path with the Vite base (e.g. "/Portfolio/").
+// Prefix a public asset path with the Vite base ("/" unless the build sets another).
 const BASE = import.meta.env.BASE_URL;
 
 export function asset(path: string): string {

@@ -6,8 +6,8 @@
   "main": "index.ts",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
-  // The second address is `npx vite --port 5179`, to try the form locally.
-  "vars": { "ALLOWED_ORIGINS": "https://undemorbe.github.io,http://localhost:5179" },
+  // The site, its old address (until it redirects to the new one) and `npx vite --port 5179`, to try the form locally.
+  "vars": { "ALLOWED_ORIGINS": "https://boris-the-dev.milo-studio.org,https://undemorbe.github.io,http://localhost:5179" },
   // Values are set with `wrangler secret put`; without them `wrangler deploy` stops.
   "secrets": { "required": ["TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID"] },
   // Three requests a minute from one address.
