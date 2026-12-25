@@ -167,8 +167,11 @@ Push в `main` запускает `.github/workflows/deploy.yml`: typecheck → 
    воркеры, со статусом Active. Если он куплен у другого регистратора: Add a
    domain в Cloudflare, затем у регистратора заменить NS на выданные.
 2. Включить для домена SSL/TLS → Edge Certificates → Always Use HTTPS.
-3. Создать API-токен по шаблону Edit Cloudflare Workers, только для этого
-   аккаунта и домена, и записать его и Account ID в секреты репозитория:
+3. Создать API-токен этого аккаунта с двумя правами: Workers - Admin на все
+   Workers и Zone → Workers Routes → Write на `milo-studio.org`. Admin нужен для
+   первой выкладки: Editor не может создать новый воркер, и wrangler падает с
+   «No access to the specified resource». Потом его можно понизить до Editor.
+   Записать токен и Account ID в секреты репозитория:
 
    ```bash
    gh secret set CLOUDFLARE_API_TOKEN
